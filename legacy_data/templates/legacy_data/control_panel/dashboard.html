@@ -1,0 +1,108 @@
+{% extends "legacy_data/control_panel/base.html" %}
+
+{% block title %}Face DB Control Panel{% endblock %}
+
+{% block content %}
+    <div class="page-top">
+        <div>
+            <h1>Face DB Control Panel</h1>
+            <div class="page-desc">
+                Django admin’siz, alohida HTML dashboard. Barcha table’lar section bo‘yicha ajratilgan.
+            </div>
+        </div>
+        <div class="actions">
+            <a class="cp-btn" href="{% url 'overview-page' %}">Overview</a>
+            <a class="cp-btn" href="{% url 'attendance-dashboard-page' %}">Attendance</a>
+            <a class="cp-btn primary" href="{% url 'face-camera-page' %}?source=webcam&backend=arcface">Live Camera</a>
+        </div>
+    </div>
+
+    <div class="summary-grid">
+        <div class="cp-card">
+            <div class="metric-label">Jami table</div>
+            <div class="metric-value">{{ total_tables }}</div>
+        </div>
+        <div class="cp-card">
+            <div class="metric-label">Jami row</div>
+            <div class="metric-value">{{ total_rows }}</div>
+        </div>
+        <div class="cp-card">
+            <div class="metric-label">Section</div>
+            <div class="metric-value">{{ section_cards|length }}</div>
+        </div>
+    </div>
+
+    <div class="section-label">Kalendar</div>
+    <div class="cp-card" style="margin-bottom:22px;">
+        <div style="display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;">
+            <div>
+                <h2 style="margin:0;font-size:24px;">Haftalik Dars Jadvali</h2>
+                <div class="table-desc" style="min-height:0;margin:8px 0 0;">
+                    Tanlangan kun: <strong>{{ selected_schedule_day_label|default:"topilmadi" }}</strong>
+                </div>
+            </div>
+            <div class="actions" style="justify-content:flex-start;">
+                <a class="cp-btn" href="{% url 'attendance-dashboard-page' %}">Attendance Dashboard</a>
+                <a class="cp-btn primary" href="{% url 'face-camera-page' %}?source=webcam&backend=arcface">Live Camera</a>
+            </div>
+        </div>
+        <div class="actions" style="justify-content:flex-start;margin-top:14px;">
+            {% for row in schedule_day_choices %}
+                <a
+                    class="cp-btn {% if row.is_selected %}primary{% endif %}"
+                    href="{% url 'control-panel-dashboard-page' %}?day={{ row.value }}"
+                >
+                    {{ row.label }}
+                </a>
+            {% empty %}
+                <span class="muted">Schedule day topilmadi.</span>
+            {% endfor %}
+        </div>
+        <div class="table-box" style="margin-top:18px;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Dars</th>
+                        <th>Vaqt</th>
+                        <th>Guruh</th>
+                        <th>Xona</th>
+                        <th>Fan</th>
+                        <th>O'qituvchi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in dashboard_schedule_rows %}
+                        <tr>
+                            <td>{{ row.lesson_number }}</td>
+                            <td>{{ row.lesson_time }}</td>
+                            <td>{{ row.group_name }}</td>
+                            <td>{{ row.auditorium_name }}</td>
+                            <td>{{ row.subject_name }}</td>
+                            <td>{{ row.employee_name }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="6" class="muted">Tanlangan kun uchun dars jadvali topilmadi.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    {% for section_name, cards in section_cards.items %}
+        <div class="section-label">{{ section_name }}</div>
+        <div class="table-grid">
+            {% for card in cards %}
+                <div class="cp-card">
+                    <h2 style="margin:0;font-size:20px;">{{ card.title }}</h2>
+                    <div class="table-desc">{{ card.description }}</div>
+                    <div class="actions" style="justify-content:space-between;">
+                        <span class="cp-badge">{{ card.count }} rows</span>
+                        <a class="cp-btn" href="{{ card.url }}">Table ochish</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endfor %}
+{% endblock %}

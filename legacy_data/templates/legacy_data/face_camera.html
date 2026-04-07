@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="uz">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Face Recognition Camera</title>
+    {% include "legacy_data/partials/theme_bootstrap.html" %}
+    <style>
+        html[data-theme="dark"] {
+            --bg: #020617;
+            --page-bg: #0f172a;
+            --text: #e5e7eb;
+            --muted: #cbd5e1;
+            --panel: #020617;
+            --border: #334155;
+            --link: #38bdf8;
+        }
+        html[data-theme="light"] {
+            --bg: #f8fafc;
+            --page-bg: #f1f5f9;
+            --text: #0f172a;
+            --muted: #475569;
+            --panel: #ffffff;
+            --border: #dbe4ef;
+            --link: #0369a1;
+        }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--page-bg);
+            color: var(--text);
+        }
+        .wrap {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+        h1 {
+            margin: 0 0 12px;
+            font-size: 28px;
+        }
+        .meta {
+            margin-bottom: 16px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .camera-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .theme-toggle,
+        .links a,
+        .camera-chip {
+            color: var(--link);
+            text-decoration: none;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 8px 12px;
+            border-radius: 10px;
+        }
+        .camera-chip.active {
+            border-color: var(--link);
+            box-shadow: 0 0 0 1px color-mix(in srgb, var(--link) 40%, transparent);
+        }
+        .theme-toggle {
+            font: inherit;
+            cursor: pointer;
+        }
+        .camera-frame {
+            width: 100%;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: var(--panel);
+        }
+        .section-card {
+            border: 1px solid var(--border);
+            background: var(--panel);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 18px;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .section-desc {
+            color: var(--muted);
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        .browser-live-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .live-button {
+            appearance: none;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--panel);
+            color: var(--link);
+            padding: 9px 14px;
+            font: inherit;
+            cursor: pointer;
+        }
+        .live-button:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+        .live-status {
+            color: var(--muted);
+            font-size: 14px;
+        }
+        .camera-frame[hidden] {
+            display: none;
+        }
+        .browser-live-stage {
+            position: relative;
+        }
+        .browser-live-stage .camera-frame {
+            width: 100%;
+            display: block;
+        }
+        .browser-live-stage img.camera-frame {
+            position: absolute;
+            inset: 0;
+            object-fit: cover;
+            z-index: 2;
+        }
+        code {
+            background: var(--panel);
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <h1>Face Recognition Live Camera</h1>
+        <div class="meta">
+            <div>Source: <code>{{ source }}</code></div>
+            <div>Backend: <code>{{ backend }}</code></div>
+            <div>Model: <code>{{ model_name }}</code></div>
+            <div>Threshold: <code>{{ threshold }}</code></div>
+            <div>Camera ID: <code>{{ camera_id|default:"yo'q" }}</code></div>
+            <div>Camera: <code>{{ camera_name|default:"tanlanmagan" }}</code></div>
+            <div>Auditoriya: <code>{{ auditorium_name|default:"topilmadi" }}</code></div>
+            <div>Production bazasi: <code>arcface_embedding</code></div>
+            <div>Policy: <code>mapped camera -> official attendance</code></div>
+            <div>Docker webcam eslatma: <code>macOS/Windows Docker ichida /dev/video0 bo'lmaydi</code></div>
+            <div>Webcam URL: <code>/camera/?source=webcam</code></div>
+            <div>Production uchun: <code>RTSP/HLS stream URL yoki mapped IP camera ishlating</code></div>
+        </div>
+        <div class="links">
+            <a href="{% url 'control-panel-dashboard-page' %}">Control Panel</a>
+            <button class="theme-toggle" type="button" data-theme-toggle>
+                <span data-theme-label>Kun rejimi</span>
+            </button>
+            <a href="{% url 'overview-page' %}">Data Overview</a>
+            <a href="{% url 'face-camera-page' %}?source={{ source|urlencode }}&backend=arcface&camera_id={{ camera_id|default:'' }}">ArcFace</a>
+            <a href="{% url 'face-camera-page' %}?source={{ source|urlencode }}&backend=sface&camera_id={{ camera_id|default:'' }}">SFace Legacy</a>
+            <a href="{% url 'face-camera-page' %}?source=webcam&backend={{ backend|urlencode }}&camera_id={{ camera_id|default:'' }}">Webcam</a>
+            <a href="{% url 'attendance-dashboard-page' %}">Attendance Dashboard</a>
+        </div>
+        {% if available_cameras %}
+            <div class="camera-chips">
+                {% for item in available_cameras %}
+                    <a
+                        class="camera-chip {% if item.id == camera_id %}active{% endif %}"
+                        href="{% url 'face-camera-page' %}?source={{ source|urlencode }}&backend={{ backend|urlencode }}&camera_id={{ item.id }}"
+                    >
+                        {{ item.name }}{% if item.auditorium_name %} · {{ item.auditorium_name }}{% endif %}
+                    </a>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="section-card">
+            <div class="section-title">Browser Live</div>
+            <div class="section-desc">
+                Stream URL tayyor bo'lmaguncha shu tugma orqali brauzer kamerangizni yoqib
+                server AI preview ko'rishingiz mumkin. Bu rejim DB ga attendance yozmaydi,
+                lekin tanilmagan yuzlarni ham <code>Unknown</code> qilib ko'rsatadi.
+            </div>
+            <div class="browser-live-actions">
+                <button class="live-button" type="button" data-browser-live-start>Online Live</button>
+                <button class="live-button" type="button" data-browser-live-stop disabled>To'xtatish</button>
+                <div class="live-status" data-browser-live-status>Kamera hali yoqilmagan.</div>
+            </div>
+            <div class="browser-live-stage">
+                <video
+                    class="camera-frame"
+                    data-browser-live-video
+                    autoplay
+                    muted
+                    playsinline
+                    hidden
+                ></video>
+                <img
+                    class="camera-frame"
+                    data-browser-live-output
+                    alt="Browser AI live preview"
+                    hidden
+                >
+                <canvas data-browser-live-canvas hidden></canvas>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <div class="section-title">Server AI Feed</div>
+            <div class="section-desc">
+                Bu oqim server tomondagi OpenCV recognition feed. Hozir stream source bo'sh
+                yoki ishlamasa status-frame ko'rinadi.
+            </div>
+            <img
+                class="camera-frame"
+                src="{% url 'face-camera-feed' %}?source={{ source|urlencode }}&backend={{ backend|urlencode }}&camera_id={{ camera_id|default:'' }}"
+                alt="Face camera stream"
+            >
+        </div>
+    </div>
+
+    <script>
+        (() => {
+            const startButton = document.querySelector("[data-browser-live-start]");
+            const stopButton = document.querySelector("[data-browser-live-stop]");
+            const statusBox = document.querySelector("[data-browser-live-status]");
+            const video = document.querySelector("[data-browser-live-video]");
+            const output = document.querySelector("[data-browser-live-output]");
+            const canvas = document.querySelector("[data-browser-live-canvas]");
+            const canvasContext = canvas ? canvas.getContext("2d", { alpha: false }) : null;
+            let stream = null;
+            let isRunning = false;
+            let isProcessingFrame = false;
+            let activePreviewUrl = "";
+
+            const browserFrameUrl = "{% url 'face-camera-browser-frame' %}?backend={{ backend|urlencode }}";
+
+            const getCookie = (name) => {
+                const cookieValue = document.cookie
+                    .split(";")
+                    .map((item) => item.trim())
+                    .find((item) => item.startsWith(`${name}=`));
+                if (!cookieValue) {
+                    return "";
+                }
+                return decodeURIComponent(cookieValue.split("=").slice(1).join("="));
+            };
+
+            const setStatus = (message) => {
+                if (statusBox) {
+                    statusBox.textContent = message;
+                }
+            };
+
+            const revokePreviewUrl = () => {
+                if (activePreviewUrl) {
+                    URL.revokeObjectURL(activePreviewUrl);
+                    activePreviewUrl = "";
+                }
+            };
+
+            const stopStream = () => {
+                isRunning = false;
+                if (stream) {
+                    for (const track of stream.getTracks()) {
+                        track.stop();
+                    }
+                }
+                stream = null;
+                if (video) {
+                    video.srcObject = null;
+                    video.hidden = true;
+                }
+                revokePreviewUrl();
+                if (output) {
+                    output.src = "";
+                    output.hidden = true;
+                }
+                if (startButton) {
+                    startButton.disabled = false;
+                }
+                if (stopButton) {
+                    stopButton.disabled = true;
+                }
+                setStatus("Kamera to'xtatildi.");
+            };
+
+            const scheduleNextFrame = () => {
+                if (!isRunning) {
+                    return;
+                }
+                window.setTimeout(processFrame, 320);
+            };
+
+            const processFrame = async () => {
+                if (!isRunning || !video || !canvas || !canvasContext || isProcessingFrame) {
+                    scheduleNextFrame();
+                    return;
+                }
+                if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
+                    scheduleNextFrame();
+                    return;
+                }
+
+                const width = video.videoWidth || 640;
+                const height = video.videoHeight || 480;
+                canvas.width = width;
+                canvas.height = height;
+                canvasContext.drawImage(video, 0, 0, width, height);
+
+                isProcessingFrame = true;
+                try {
+                    const blob = await new Promise((resolve) => {
+                        canvas.toBlob(resolve, "image/jpeg", 0.82);
+                    });
+                    if (!blob) {
+                        throw new Error("frame-blob");
+                    }
+
+                    const formData = new FormData();
+                    formData.append("frame", blob, "browser-live.jpg");
+
+                    const response = await fetch(browserFrameUrl, {
+                        method: "POST",
+                        headers: {
+                            "X-CSRFToken": getCookie("csrftoken"),
+                        },
+                        body: formData,
+                    });
+                    if (!response.ok) {
+                        let errorMessage = `HTTP ${response.status}`;
+                        try {
+                            const payload = await response.json();
+                            if (payload && payload.error) {
+                                errorMessage = payload.error;
+                            }
+                        } catch (error) {
+                            // JSON bo'lmasa default status qoladi.
+                        }
+                        throw new Error(errorMessage);
+                    }
+
+                    const imageBlob = await response.blob();
+                    revokePreviewUrl();
+                    activePreviewUrl = URL.createObjectURL(imageBlob);
+                    if (output) {
+                        output.src = activePreviewUrl;
+                        output.hidden = false;
+                    }
+                    setStatus("Browser AI preview ishlayapti. Tanilmagan yuzlar Unknown bo'ladi.");
+                } catch (error) {
+                    const message = error && error.message ? error.message : "noma'lum xato";
+                    setStatus(`AI preview xatosi: ${message}`);
+                } finally {
+                    isProcessingFrame = false;
+                    scheduleNextFrame();
+                }
+            };
+
+            const startStream = async () => {
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    setStatus("Brauzer kamera API ni qo'llamayapti.");
+                    return;
+                }
+
+                try {
+                    setStatus("Kamera ruxsati kutilmoqda...");
+                    stream = await navigator.mediaDevices.getUserMedia({
+                        video: {
+                            facingMode: "user",
+                        },
+                        audio: false,
+                    });
+                    if (video) {
+                        video.srcObject = stream;
+                        video.hidden = false;
+                    }
+                    isRunning = true;
+                    if (startButton) {
+                        startButton.disabled = true;
+                    }
+                    if (stopButton) {
+                        stopButton.disabled = false;
+                    }
+                    setStatus("Brauzer kamerasi yoqildi. AI preview ulanmoqda...");
+                    scheduleNextFrame();
+                } catch (error) {
+                    const message = error && error.name ? error.name : "noma'lum xato";
+                    setStatus(`Kamera ochilmadi: ${message}`);
+                    stopStream();
+                }
+            };
+
+            if (startButton) {
+                startButton.addEventListener("click", startStream);
+            }
+            if (stopButton) {
+                stopButton.addEventListener("click", stopStream);
+            }
+            window.addEventListener("beforeunload", stopStream);
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+.DS_Store
+.env
+.git
+.idea
+.pytest_cache
+.venv
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+media/
+10-sinflar (extract.me)/
+11 sinf (extract.me)/
+backup.sql
+StudentAttendanceDocs.txt
+db.md
+db_table_relations.svg
+embedding_review_report.md

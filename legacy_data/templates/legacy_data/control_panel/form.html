@@ -1,0 +1,58 @@
+{% extends "legacy_data/control_panel/base.html" %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+    <div class="page-top">
+        <div>
+            <h1>{{ page_title }}</h1>
+            <div class="page-desc">
+                {{ table_config.description }}
+                {% if table_config.slug == "face-data" %}
+                    | Eski embedding formadan himoyalangan. `image` path saqlansa ArcFace embedding avtomatik sync qilinadi.
+                {% endif %}
+            </div>
+        </div>
+        <div class="actions">
+            <a class="cp-btn" href="{{ list_url }}">Ro'yxat</a>
+            {% if detail_url %}
+                <a class="cp-btn" href="{{ detail_url }}">Detail</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="cp-card">
+        {% if form.non_field_errors %}
+            <div class="error-box">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+            <div class="form-grid">
+                {% for field in form.visible_fields %}
+                    <div class="form-group {% if field.field.widget.input_type == 'checkbox' or field.field.widget.input_type == 'hidden' %}full{% endif %}">
+                        <label class="field-label" for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+                        {{ field }}
+                        {% if field.help_text %}
+                            <div class="help-text">{{ field.help_text }}</div>
+                        {% endif %}
+                        {% if field.errors %}
+                            <div class="error-box">{{ field.errors }}</div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+
+            {% for field in form.hidden_fields %}
+                {{ field }}
+            {% endfor %}
+
+            <div class="actions" style="justify-content:flex-start;margin-top:22px;">
+                <button class="cp-btn primary" type="submit">{{ submit_label }}</button>
+                <a class="cp-btn" href="{{ list_url }}">Bekor qilish</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}

@@ -1,0 +1,50 @@
+<script>
+    (function () {
+        const storageKey = "face-ui-theme";
+        const root = document.documentElement;
+        const prefersLight = window.matchMedia
+            && window.matchMedia("(prefers-color-scheme: light)").matches;
+
+        function readTheme() {
+            try {
+                const savedTheme = localStorage.getItem(storageKey);
+                if (savedTheme === "light" || savedTheme === "dark") {
+                    return savedTheme;
+                }
+            } catch (error) {
+                return prefersLight ? "light" : "dark";
+            }
+            return prefersLight ? "light" : "dark";
+        }
+
+        function applyTheme(themeName) {
+            const nextTheme = themeName === "light" ? "light" : "dark";
+            root.dataset.theme = nextTheme;
+
+            const labelText = nextTheme === "dark" ? "Kun rejimi" : "Tun rejimi";
+            document.querySelectorAll("[data-theme-label]").forEach(function (node) {
+                node.textContent = labelText;
+            });
+        }
+
+        applyTheme(readTheme());
+
+        document.addEventListener("DOMContentLoaded", function () {
+            applyTheme(root.dataset.theme);
+
+            document.querySelectorAll("[data-theme-toggle]").forEach(function (button) {
+                button.addEventListener("click", function () {
+                    const selectedTheme = root.dataset.theme === "dark"
+                        ? "light"
+                        : "dark";
+                    try {
+                        localStorage.setItem(storageKey, selectedTheme);
+                    } catch (error) {
+                        // Theme o'zgarishi ishlasa bo'ldi, storage bloklansa ham UI sinmasin.
+                    }
+                    applyTheme(selectedTheme);
+                });
+            });
+        });
+    })();
+</script>

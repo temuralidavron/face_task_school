@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="uz">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Face DB Control Panel{% endblock %}</title>
+    {% include "legacy_data/partials/theme_bootstrap.html" %}
+    <style>
+        html[data-theme="dark"] {
+            --bg: #020617;
+            --panel: #0f172a;
+            --panel-soft: #111827;
+            --border: #1e293b;
+            --text: #e5e7eb;
+            --muted: #94a3b8;
+            --blue: #38bdf8;
+            --green: #a7f3d0;
+            --red: #fecaca;
+            --violet: #c4b5fd;
+            --amber: #fef3c7;
+            --body-bg:
+                radial-gradient(circle at top left, #172554 0, transparent 22%),
+                radial-gradient(circle at top right, #312e81 0, transparent 18%),
+                #020617;
+            --sidebar-bg: rgba(2, 6, 23, 0.8);
+            --panel-bg: linear-gradient(180deg, rgba(15, 23, 42, 0.95), rgba(2, 6, 23, 0.9));
+            --input-bg: rgba(15, 23, 42, 0.92);
+            --shortcut-bg: rgba(15, 23, 42, 0.85);
+            --hover-bg: rgba(14, 165, 233, 0.12);
+            --hover-border: #0ea5e9;
+            --hover-text: #e0f2fe;
+            --badge-bg: #172554;
+            --badge-text: #bfdbfe;
+            --table-bg: rgba(15, 23, 42, 0.9);
+            --link-color: #7dd3fc;
+            --muted-strong: #64748b;
+        }
+        html[data-theme="light"] {
+            --bg: #f8fafc;
+            --panel: #ffffff;
+            --panel-soft: #e2e8f0;
+            --border: #dbe4ef;
+            --text: #0f172a;
+            --muted: #64748b;
+            --blue: #0369a1;
+            --green: #047857;
+            --red: #b91c1c;
+            --violet: #6d28d9;
+            --amber: #b45309;
+            --body-bg:
+                radial-gradient(circle at top left, #dbeafe 0, transparent 26%),
+                radial-gradient(circle at top right, #ede9fe 0, transparent 22%),
+                #f8fafc;
+            --sidebar-bg: rgba(255, 255, 255, 0.8);
+            --panel-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.97), rgba(241, 245, 249, 0.92));
+            --input-bg: rgba(255, 255, 255, 0.96);
+            --shortcut-bg: rgba(255, 255, 255, 0.86);
+            --hover-bg: rgba(14, 165, 233, 0.1);
+            --hover-border: #0ea5e9;
+            --hover-text: #075985;
+            --badge-bg: #dbeafe;
+            --badge-text: #1d4ed8;
+            --table-bg: rgba(255, 255, 255, 0.9);
+            --link-color: #0369a1;
+            --muted-strong: #94a3b8;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--body-bg);
+            color: var(--text);
+        }
+        .layout {
+            display: grid;
+            grid-template-columns: 300px minmax(0, 1fr);
+            min-height: 100vh;
+        }
+        .sidebar {
+            border-right: 1px solid var(--border);
+            background: var(--sidebar-bg);
+            padding: 22px 18px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        .brand {
+            display: block;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text);
+            text-decoration: none;
+            margin-bottom: 18px;
+        }
+        .nav-shortcuts {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        .nav-shortcuts a,
+        .sidebar-link,
+        .cp-btn {
+            text-decoration: none;
+            border-radius: 14px;
+            transition: 0.2s ease;
+        }
+        .nav-shortcuts a,
+        .sidebar-link {
+            border: 1px solid var(--border);
+            background: var(--shortcut-bg);
+            color: var(--text);
+            padding: 12px 14px;
+        }
+        .theme-toggle {
+            width: 100%;
+            font-family: inherit;
+        }
+        .section-label {
+            color: var(--muted);
+            font-size: 12px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin: 22px 0 10px;
+        }
+        .sidebar-links {
+            display: grid;
+            gap: 8px;
+        }
+        .sidebar-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+        .sidebar-link.active,
+        .nav-shortcuts a:hover,
+        .sidebar-link:hover,
+        .cp-btn:hover {
+            border-color: var(--hover-border);
+            background: var(--hover-bg);
+            color: var(--hover-text);
+        }
+        .content {
+            padding: 28px;
+            max-width: 100%;
+            min-width: 0;
+        }
+        .page-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            align-items: flex-start;
+            margin-bottom: 22px;
+        }
+        h1 {
+            margin: 0 0 10px;
+            font-size: 34px;
+        }
+        .page-desc {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+        .cp-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.88);
+            color: var(--blue);
+            padding: 10px 16px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .cp-btn.primary {
+            color: #f8fafc;
+            background: linear-gradient(135deg, #0369a1, #1d4ed8);
+            border-color: transparent;
+        }
+        .summary-grid,
+        .table-grid,
+        .detail-grid {
+            display: grid;
+            gap: 16px;
+        }
+        .summary-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .table-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .detail-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .cp-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 22px;
+        }
+        .metric-label,
+        .table-desc,
+        .field-label,
+        .help-text {
+            color: var(--muted);
+        }
+        .metric-value {
+            margin-top: 8px;
+            font-size: 36px;
+            font-weight: 900;
+        }
+        .table-desc {
+            margin: 10px 0 18px;
+            min-height: 42px;
+            line-height: 1.5;
+        }
+        .table-box {
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            overflow: auto;
+            background: var(--table-bg);
+        }
+        table {
+            width: 100%;
+            min-width: 1280px;
+            border-collapse: collapse;
+        }
+        th,
+        td {
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+            vertical-align: top;
+            font-size: 13px;
+        }
+        th {
+            background: var(--panel-soft);
+            color: #cbd5e1;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            font-size: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+        .cp-input {
+            width: 100%;
+            border: 1px solid var(--border);
+            background: var(--input-bg);
+            color: var(--text);
+            border-radius: 14px;
+            padding: 13px 14px;
+            font-size: 14px;
+        }
+        .cp-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        .cp-mono {
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+            font-size: 12px;
+        }
+        .cp-checkbox {
+            width: 22px;
+            height: 22px;
+            accent-color: #0ea5e9;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px 18px;
+        }
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+        .field-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .error-box,
+        .message-box {
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            border: 1px solid;
+        }
+        .error-box {
+            color: var(--red);
+            border-color: #7f1d1d;
+            background: rgba(127, 29, 29, 0.16);
+        }
+        .message-box {
+            color: var(--green);
+            border-color: #064e3b;
+            background: rgba(6, 78, 59, 0.16);
+        }
+        .cp-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-weight: 700;
+        }
+        .muted {
+            color: var(--muted-strong);
+        }
+        .text-cell,
+        .json-cell,
+        .vector-cell {
+            display: inline-block;
+            max-width: 480px;
+            line-height: 1.45;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .json-cell {
+            color: var(--amber);
+        }
+        .vector-cell {
+            color: var(--violet);
+            font-weight: 700;
+        }
+        .face-shot {
+            width: 72px;
+            height: 72px;
+            border-radius: 16px;
+            object-fit: cover;
+            border: 1px solid #334155;
+            background: var(--bg);
+            display: block;
+        }
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+            color: var(--muted);
+        }
+        .relation-link {
+            color: var(--link-color);
+            text-decoration: none;
+        }
+        @media (max-width: 1100px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                position: static;
+                height: auto;
+            }
+            .summary-grid,
+            .table-grid,
+            .detail-grid,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .page-top {
+                flex-direction: column;
+            }
+            .actions {
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <a class="brand" href="{% url 'control-panel-dashboard-page' %}">
+                Face DB Panel
+            </a>
+            <div class="nav-shortcuts">
+                <button class="cp-btn theme-toggle" type="button" data-theme-toggle>
+                    <span data-theme-label>Kun rejimi</span>
+                </button>
+                <a href="{% url 'overview-page' %}">Data Overview</a>
+                <a href="{% url 'face-camera-page' %}?source=webcam&backend=arcface">Live Camera</a>
+                <a href="{% url 'attendance-dashboard-page' %}">Attendance Dashboard</a>
+            </div>
+
+            {% for section_name, links in sidebar_sections.items %}
+                <div class="section-label">{{ section_name }}</div>
+                <div class="sidebar-links">
+                    {% for link in links %}
+                        <a
+                            class="sidebar-link{% if link.is_active %} active{% endif %}"
+                            href="{{ link.url }}"
+                        >
+                            <span>{{ link.title }}</span>
+                            <span>›</span>
+                        </a>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        </aside>
+
+        <main class="content">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message-box">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>

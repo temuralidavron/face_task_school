@@ -1,0 +1,48 @@
+{% extends "legacy_data/control_panel/base.html" %}
+
+{% block title %}{{ table_config.title }} #{{ instance.pk }}{% endblock %}
+
+{% block content %}
+    <div class="page-top">
+        <div>
+            <h1>{{ table_config.title }} #{{ instance.pk }}</h1>
+            <div class="page-desc">
+                {{ table_config.description }}
+            </div>
+        </div>
+        <div class="actions">
+            <a class="cp-btn" href="{{ list_url }}">Ro'yxat</a>
+            {% if edit_url %}
+                <a class="cp-btn primary" href="{{ edit_url }}">Tahrirlash</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="detail-grid">
+        {% for row in field_rows %}
+            <div class="cp-card">
+                <div class="field-label">{{ row.label }}</div>
+                {% if row.cell.kind == "image" %}
+                    <img
+                        class="face-shot"
+                        style="width:120px;height:120px;"
+                        src="data:image/jpeg;base64,{{ row.cell.value }}"
+                        alt="snapshot"
+                    >
+                {% elif row.cell.kind == "badge" %}
+                    <span class="cp-badge">{{ row.cell.value }}</span>
+                {% elif row.cell.kind == "json" %}
+                    <div class="json-cell cp-mono">{{ row.cell.value }}</div>
+                {% elif row.cell.kind == "vector" %}
+                    <div class="vector-cell">{{ row.cell.value }}</div>
+                {% elif row.cell.kind == "muted" %}
+                    <div class="muted">{{ row.cell.value }}</div>
+                {% elif row.cell.kind == "link" and row.cell.url %}
+                    <a class="relation-link" href="{{ row.cell.url }}">{{ row.cell.value }}</a>
+                {% else %}
+                    <div class="text-cell">{{ row.cell.value }}</div>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

@@ -1,0 +1,47 @@
+1. Identity servisimizdan JWT token oladi:
+
+BASE_URL: https://edu.devel.uz
+POST {BASE_URL}/api/SkudAuth/Login
+
+Request:
+{
+  "client_id": "<BOX_CLIENT_ID>",
+  "client_secret": "<BOX_CLIENT_SECRET>"
+}
+
+client_id: faceid
+client_secret: ?R/<2lM=P£6QG9+%f9qR8
+Response (status=200):
+{
+  "access_token": "<JWT>",
+  "token_type": "Bearer",
+  "expires_in": 3600
+}
+
+2. Darsda topilgan student ma'lumotlarini yuborish. Har bir dars davomida(45 minutda) bitta o'quvchi ma'lumotini 2 marta yuborish kerak.
+POST {BASE_URL}/api/skud-box/v1/attendance/evidence
+Auth: Authorization: Bearer <JWT>
+Request:
+{
+  "classRoomId": 18,
+  "pinfl": "61810096710050",
+  "eventTimeUtc": "2026-03-17 4:02:31.0000000",
+  "facePhotoBase64": "data:image/png;base64,iVBO..."
+}
+Response (status=200)
+
+
+Status kodlar (minimal)
+•	200 — muvaffaqiyatli.
+•	400 — majburiy field yo‘q yoki noto‘g‘ri JSON.
+•	401/403 — token noto‘g‘ri yoki ruxsat yo‘q.
+•	500 — server xatosi (retry mumkin).
+
+
+
+Savol
+
+
+student.student_id_number haqiqatan pinflmi, 
+schedule.auditorium_id haqiqatan classRoomIdmi, 
+eventTimeUtc formati stagingda aynan qabul qilinadimi

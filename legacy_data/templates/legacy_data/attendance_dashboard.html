@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="uz">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="refresh" content="10">
+    <title>Live Attendance Dashboard</title>
+    {% include "legacy_data/partials/theme_bootstrap.html" %}
+    <style>
+        html[data-theme="dark"] {
+            --bg: #020617;
+            --panel-bg: linear-gradient(180deg, #0f172a, #020617);
+            --table-bg: #0f172a;
+            --table-head: #111827;
+            --text: #e5e7eb;
+            --muted: #94a3b8;
+            --border: #1e293b;
+            --link: #38bdf8;
+            --present-bg: #064e3b;
+            --present-text: #a7f3d0;
+            --late-bg: #7c2d12;
+            --late-text: #fed7aa;
+            --review-bg: #713f12;
+            --review-text: #fef3c7;
+            --card-soft: rgba(15, 23, 42, 0.82);
+        }
+        html[data-theme="light"] {
+            --bg: #f8fafc;
+            --panel-bg: linear-gradient(180deg, #ffffff, #f8fafc);
+            --table-bg: #ffffff;
+            --table-head: #e2e8f0;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #dbe4ef;
+            --link: #0369a1;
+            --present-bg: #dcfce7;
+            --present-text: #166534;
+            --late-bg: #ffedd5;
+            --late-text: #9a3412;
+            --review-bg: #fef3c7;
+            --review-text: #92400e;
+            --card-soft: rgba(255, 255, 255, 0.92);
+        }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+        .wrap {
+            max-width: 1560px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        h1 {
+            margin: 0 0 10px;
+            font-size: 28px;
+        }
+        .meta {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+        .topbar a,
+        .theme-toggle {
+            color: var(--link);
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--table-bg);
+            padding: 10px 14px;
+            border-radius: 12px;
+        }
+        .theme-toggle {
+            font: inherit;
+            cursor: pointer;
+        }
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .card,
+        .lesson-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px;
+        }
+        .card .label {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+        .card .value {
+            font-size: 30px;
+            font-weight: 700;
+        }
+        .section-title {
+            margin: 0 0 14px;
+            font-size: 21px;
+        }
+        .section-box {
+            margin-bottom: 24px;
+        }
+        .lesson-section {
+            margin-bottom: 22px;
+        }
+        .lesson-section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .lesson-section-head h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+        .lesson-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .lesson-card-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: flex-start;
+            margin-bottom: 14px;
+        }
+        .lesson-card-title {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .lesson-meta {
+            color: var(--muted);
+            line-height: 1.6;
+            font-size: 14px;
+        }
+        .lesson-stats {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .stat-box {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 10px;
+            background: var(--card-soft);
+        }
+        .stat-box .label {
+            color: var(--muted);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 4px;
+        }
+        .stat-box .value {
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .student-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .student-chip,
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .student-chip.present,
+        .badge.present {
+            background: var(--present-bg);
+            color: var(--present-text);
+        }
+        .student-chip.late,
+        .student-chip.late_review,
+        .badge.late,
+        .badge.late_review {
+            background: var(--late-bg);
+            color: var(--late-text);
+        }
+        .student-chip.review,
+        .student-chip.late_review,
+        .badge.review {
+            background: var(--review-bg);
+            color: var(--review-text);
+        }
+        .table-box {
+            background: var(--table-bg);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+            font-size: 14px;
+            vertical-align: top;
+        }
+        th {
+            background: var(--table-head);
+            color: var(--text);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .muted {
+            color: var(--muted);
+        }
+        .face-shot {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            display: block;
+        }
+        @media (max-width: 1100px) {
+            .cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .lesson-grid {
+                grid-template-columns: 1fr;
+            }
+            .lesson-stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .table-box {
+                overflow-x: auto;
+            }
+            table {
+                min-width: 1200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="topbar">
+            <div>
+                <h1>Live Attendance Dashboard</h1>
+                <div class="meta">
+                    <div>Hisobot kuni: <strong>{{ report_day_label }}</strong></div>
+                    <div>Jadval template kuni: <strong>{{ template_day_label|default:"topilmadi" }}</strong></div>
+                    <div>Har bir dars kartasida guruh bo‘yicha attendance holati, pastda esa kunlik ledger ko‘rinadi.</div>
+                </div>
+            </div>
+            <div class="actions">
+                <a href="{% url 'control-panel-dashboard-page' %}">Control Panel</a>
+                <a href="{% url 'overview-page' %}">Data Overview</a>
+                <button class="theme-toggle" type="button" data-theme-toggle>
+                    <span data-theme-label>Kun rejimi</span>
+                </button>
+                <a href="{% url 'face-camera-page' %}?source=webcam&backend=arcface">Camera</a>
+                <a href="{% url 'attendance-dashboard-page' %}">Refresh</a>
+            </div>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <div class="label">Bugungi AI yozuvlar</div>
+                <div class="value">{{ total_events }}</div>
+            </div>
+            <div class="card">
+                <div class="label">Official Present</div>
+                <div class="value">{{ present_events }}</div>
+            </div>
+            <div class="card">
+                <div class="label">Late</div>
+                <div class="value">{{ late_events }}</div>
+            </div>
+            <div class="card">
+                <div class="label">Review</div>
+                <div class="value">{{ review_events }}</div>
+            </div>
+            <div class="card">
+                <div class="label">Bugungi dars kartalari</div>
+                <div class="value">{{ lesson_count }}</div>
+            </div>
+            <div class="card">
+                <div class="label">Faol guruhlar</div>
+                <div class="value">{{ active_group_count }}</div>
+            </div>
+        </div>
+
+        <div class="section-box">
+            <h2 class="section-title">Har Bir Dars Paneli</h2>
+            {% for section in lesson_sections %}
+                <div class="lesson-section">
+                    <div class="lesson-section-head">
+                        <h2>{{ section.lesson_number }}-dars</h2>
+                        <div class="muted">{{ section.lesson_time }}</div>
+                    </div>
+                    <div class="lesson-grid">
+                        {% for card in section.cards %}
+                            <div class="lesson-card">
+                                <div class="lesson-card-head">
+                                    <div>
+                                        <div class="lesson-card-title">{{ card.group }}</div>
+                                        <div class="lesson-meta">
+                                            <div>Fan: <strong>{{ card.subject }}</strong></div>
+                                            <div>Xona: <strong>{{ card.auditorium|default:"Aniqlanmagan" }}</strong></div>
+                                            <div>O'qituvchi: <strong>{{ card.employee }}</strong></div>
+                                            <div>Oxirgi event: <strong>{{ card.last_event_at|default:"yo'q" }}</strong></div>
+                                        </div>
+                                    </div>
+                                    <span class="badge {{ card.status_class }}">{{ card.status }}</span>
+                                </div>
+                                <div class="lesson-stats">
+                                    <div class="stat-box">
+                                        <div class="label">Jami</div>
+                                        <div class="value">{{ card.expected_count }}</div>
+                                    </div>
+                                    <div class="stat-box">
+                                        <div class="label">Official</div>
+                                        <div class="value">{{ card.official_count }}</div>
+                                    </div>
+                                    <div class="stat-box">
+                                        <div class="label">Review</div>
+                                        <div class="value">{{ card.review_count }}</div>
+                                    </div>
+                                    <div class="stat-box">
+                                        <div class="label">Belgilangan</div>
+                                        <div class="value">{{ card.marked_count }}</div>
+                                    </div>
+                                    <div class="stat-box">
+                                        <div class="label">Qolgan</div>
+                                        <div class="value">{{ card.missing_count }}</div>
+                                    </div>
+                                </div>
+                                <div class="student-list">
+                                    {% for student in card.marked_students %}
+                                        <span class="student-chip {{ student.status }}">
+                                            {{ student.full_name }}
+                                            {% if student.pinfl %}<span>{{ student.pinfl }}</span>{% endif %}
+                                        </span>
+                                    {% empty %}
+                                        <span class="muted">Hali bu dars uchun attendance event yo'q.</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% empty %}
+                <div class="lesson-card">
+                    <div class="muted">Bugungi weekday uchun schedule template topilmadi.</div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="section-box">
+            <h2 class="section-title">Kunlik Attendance Ledger</h2>
+            <div class="table-box">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Rasm</th>
+                            <th>Davomat vaqti</th>
+                            <th>PINFL</th>
+                            <th>F.I.Sh</th>
+                            <th>Guruh</th>
+                            <th>Fan</th>
+                            <th>Xona</th>
+                            <th>Dars</th>
+                            <th>Status</th>
+                            <th>Similarity</th>
+                            <th>Backend</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for event in daily_rows %}
+                            <tr>
+                                <td>{{ event.id }}</td>
+                                <td>
+                                    {% if event.image_base64 %}
+                                        <img
+                                            class="face-shot"
+                                            src="data:image/jpeg;base64,{{ event.image_base64 }}"
+                                            alt="{{ event.full_name }}"
+                                        >
+                                    {% else %}
+                                        <span class="muted">yo'q</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ event.timestamp }}</td>
+                                <td>{{ event.pinfl }}</td>
+                                <td>{{ event.full_name }}</td>
+                                <td>{{ event.group }}</td>
+                                <td>{{ event.subject }}</td>
+                                <td>{{ event.auditorium }}</td>
+                                <td>{{ event.lesson_number }} <span class="muted">{{ event.lesson_time }}</span></td>
+                                <td><span class="badge {{ event.status }}">{{ event.status }}</span></td>
+                                <td>{{ event.similarity_percent }}%</td>
+                                <td>{{ event.source }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="12" class="muted">
+                                    Hozircha bugungi live attendance yozuvi yo‘q.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

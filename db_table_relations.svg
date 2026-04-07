@@ -1,0 +1,548 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3300" height="2968" viewBox="0 0 3300 2968">
+<rect x="0" y="0" width="100%" height="100%" fill="#f8fafc"/>
+<defs>
+<marker id="arrow-lookup---org" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e" opacity="0.7"/></marker>
+<marker id="arrow-people---academic" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1d4ed8" opacity="0.7"/></marker>
+<marker id="arrow-schedule---attendance" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed" opacity="0.7"/></marker>
+<marker id="arrow-face---camera" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c" opacity="0.7"/></marker>
+<marker id="arrow-auth---support" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 10 5 L 0 10 z" fill="#be123c" opacity="0.7"/></marker>
+</defs>
+<text x="60" y="38" font-family="Arial, sans-serif" font-size="26" font-weight="800" fill="#0f172a">Face DB ERD - barcha table strukturalari va bog'lanishlari</text>
+<text x="60" y="60" font-family="Arial, sans-serif" font-size="13" fill="#475569">PK/FK markerlar va chiziqlar Django legacy_data modellaridan avtomatik generatsiya qilingan</text>
+<rect x="60" y="80" width="540" height="34" rx="12" fill="#ecfeff" stroke="#0f766e" stroke-width="1.5"/>
+<text x="74" y="102" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#0f766e">Lookup / Org</text>
+<rect x="720" y="80" width="540" height="34" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="734" y="102" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1d4ed8">People / Academic</text>
+<rect x="1380" y="80" width="540" height="34" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="1394" y="102" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#7c3aed">Schedule / Attendance</text>
+<rect x="2040" y="80" width="540" height="34" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+<text x="2054" y="102" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#ea580c">Face / Camera</text>
+<rect x="2700" y="80" width="540" height="34" rx="12" fill="#fff1f2" stroke="#be123c" stroke-width="1.5"/>
+<text x="2714" y="102" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#be123c">Auth / Support</text>
+<path d="M 600.0 724.0 C 680.0 724.0, 680.0 264.0, 600.0 264.0" fill="none" stroke="#0f766e" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-lookup---org)"/>
+<path d="M 600.0 1476.0 C 680.0 1476.0, 680.0 920.0, 600.0 920.0" fill="none" stroke="#0f766e" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-lookup---org)"/>
+<path d="M 600.0 1816.0 C 680.0 1816.0, 680.0 556.0, 600.0 556.0" fill="none" stroke="#0f766e" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-lookup---org)"/>
+<path d="M 600.0 1840.0 C 680.0 1840.0, 680.0 556.0, 600.0 556.0" fill="none" stroke="#0f766e" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-lookup---org)"/>
+<path d="M 600.0 2084.0 C 680.0 2084.0, 680.0 1236.0, 600.0 1236.0" fill="none" stroke="#0f766e" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-lookup---org)"/>
+<path d="M 600.0 2156.0 C 680.0 2156.0, 680.0 556.0, 600.0 556.0" fill="none" stroke="#0f766e" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-lookup---org)"/>
+<path d="M 720.0 432.0 C 660.0 432.0, 660.0 1672.0, 600.0 1672.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 456.0 C 660.0 456.0, 660.0 1672.0, 600.0 1672.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 480.0 C 660.0 480.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 504.0 C 660.0 504.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 528.0 C 660.0 528.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 552.0 C 660.0 552.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 576.0 C 660.0 576.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 600.0 C 660.0 600.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 624.0 C 660.0 624.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 792.0 C 660.0 792.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 1204.0 C 660.0 1204.0, 660.0 1672.0, 600.0 1672.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 1228.0 C 660.0 1228.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 1260.0 1252.0 C 1340.0 1252.0, 1340.0 264.0, 1260.0 264.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 1520.0 C 660.0 1520.0, 660.0 1672.0, 600.0 1672.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 1260.0 1544.0 C 1340.0 1544.0, 1340.0 1132.0, 1260.0 1132.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 1568.0 C 660.0 1568.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 1592.0 C 660.0 1592.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 1616.0 C 660.0 1616.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 1688.0 C 660.0 1688.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 1784.0 C 660.0 1784.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 1808.0 C 660.0 1808.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 1832.0 C 660.0 1832.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 1856.0 C 660.0 1856.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 1880.0 C 660.0 1880.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 1904.0 C 660.0 1904.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 1928.0 C 660.0 1928.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 1952.0 C 660.0 1952.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 1976.0 C 660.0 1976.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 2000.0 C 660.0 2000.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 2024.0 C 660.0 2024.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 2048.0 C 660.0 2048.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 2072.0 C 660.0 2072.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 2096.0 C 660.0 2096.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 2144.0 C 660.0 2144.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 2168.0 C 660.0 2168.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 2192.0 C 660.0 2192.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 2844.0 C 660.0 2844.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 720.0 2868.0 C 660.0 2868.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#1d4ed8" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-people---academic)"/>
+<path d="M 1380.0 360.0 C 1320.0 360.0, 660.0 2036.0, 600.0 2036.0" fill="none" stroke="#7c3aed" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-schedule---attendance)"/>
+<path d="M 1380.0 384.0 C 1320.0 384.0, 660.0 1672.0, 600.0 1672.0" fill="none" stroke="#7c3aed" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-schedule---attendance)"/>
+<path d="M 1380.0 408.0 C 1320.0 408.0, 1320.0 264.0, 1260.0 264.0" fill="none" stroke="#7c3aed" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-schedule---attendance)"/>
+<path d="M 1380.0 432.0 C 1320.0 432.0, 660.0 1672.0, 600.0 1672.0" fill="none" stroke="#7c3aed" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-schedule---attendance)"/>
+<path d="M 1380.0 456.0 C 1320.0 456.0, 1320.0 1132.0, 1260.0 1132.0" fill="none" stroke="#7c3aed" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-schedule---attendance)"/>
+<path d="M 1380.0 480.0 C 1320.0 480.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#7c3aed" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-schedule---attendance)"/>
+<path d="M 1380.0 504.0 C 1320.0 504.0, 1320.0 2724.0, 1260.0 2724.0" fill="none" stroke="#7c3aed" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-schedule---attendance)"/>
+<path d="M 1380.0 528.0 C 1320.0 528.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#7c3aed" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-schedule---attendance)"/>
+<path d="M 1380.0 820.0 C 1320.0 820.0, 1320.0 1472.0, 1260.0 1472.0" fill="none" stroke="#7c3aed" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-schedule---attendance)"/>
+<path d="M 1920.0 844.0 C 2000.0 844.0, 2000.0 264.0, 1920.0 264.0" fill="none" stroke="#7c3aed" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-schedule---attendance)"/>
+<path d="M 1380.0 1208.0 C 1320.0 1208.0, 1320.0 264.0, 1260.0 264.0" fill="none" stroke="#7c3aed" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-schedule---attendance)"/>
+<path d="M 1920.0 1232.0 C 2000.0 1232.0, 2000.0 264.0, 1920.0 264.0" fill="none" stroke="#7c3aed" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-schedule---attendance)"/>
+<path d="M 1920.0 1548.0 C 2000.0 1548.0, 2000.0 748.0, 1920.0 748.0" fill="none" stroke="#7c3aed" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-schedule---attendance)"/>
+<path d="M 1920.0 1620.0 C 2000.0 1620.0, 2000.0 264.0, 1920.0 264.0" fill="none" stroke="#7c3aed" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-schedule---attendance)"/>
+<path d="M 1380.0 1644.0 C 1320.0 1644.0, 1320.0 1472.0, 1260.0 1472.0" fill="none" stroke="#7c3aed" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-schedule---attendance)"/>
+<path d="M 1380.0 2080.0 C 1320.0 2080.0, 1320.0 1472.0, 1260.0 1472.0" fill="none" stroke="#7c3aed" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-schedule---attendance)"/>
+<path d="M 1920.0 2104.0 C 2000.0 2104.0, 2000.0 264.0, 1920.0 264.0" fill="none" stroke="#7c3aed" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-schedule---attendance)"/>
+<path d="M 2040.0 288.0 C 1980.0 288.0, 1320.0 1472.0, 1260.0 1472.0" fill="none" stroke="#ea580c" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-face---camera)"/>
+<path d="M 2040.0 312.0 C 1980.0 312.0, 1320.0 264.0, 1260.0 264.0" fill="none" stroke="#ea580c" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-face---camera)"/>
+<path d="M 2040.0 1424.0 C 1980.0 1424.0, 660.0 2036.0, 600.0 2036.0" fill="none" stroke="#ea580c" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-face---camera)"/>
+<path d="M 2040.0 1764.0 C 1980.0 1764.0, 660.0 2036.0, 600.0 2036.0" fill="none" stroke="#ea580c" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-face---camera)"/>
+<path d="M 2580.0 1788.0 C 2660.0 1788.0, 2660.0 604.0, 2580.0 604.0" fill="none" stroke="#ea580c" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-face---camera)"/>
+<path d="M 2580.0 1960.0 C 2660.0 1960.0, 2660.0 604.0, 2580.0 604.0" fill="none" stroke="#ea580c" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-face---camera)"/>
+<path d="M 2580.0 2200.0 C 2640.0 2200.0, 2640.0 264.0, 2700.0 264.0" fill="none" stroke="#ea580c" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-face---camera)"/>
+<path d="M 2700.0 576.0 C 2640.0 576.0, 1320.0 264.0, 1260.0 264.0" fill="none" stroke="#be123c" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-auth---support)"/>
+<path d="M 2700.0 600.0 C 2640.0 600.0, 1320.0 1472.0, 1260.0 1472.0" fill="none" stroke="#be123c" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-auth---support)"/>
+<path d="M 3240.0 1260.0 C 3320.0 1260.0, 3320.0 796.0, 3240.0 796.0" fill="none" stroke="#be123c" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-auth---support)"/>
+<path d="M 3240.0 1284.0 C 3320.0 1284.0, 3320.0 1040.0, 3240.0 1040.0" fill="none" stroke="#be123c" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-auth---support)"/>
+<path d="M 3240.0 1432.0 C 3320.0 1432.0, 3320.0 264.0, 3240.0 264.0" fill="none" stroke="#be123c" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-auth---support)"/>
+<path d="M 3240.0 1456.0 C 3320.0 1456.0, 3320.0 796.0, 3240.0 796.0" fill="none" stroke="#be123c" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-auth---support)"/>
+<path d="M 3240.0 1604.0 C 3320.0 1604.0, 3320.0 264.0, 3240.0 264.0" fill="none" stroke="#be123c" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-auth---support)"/>
+<path d="M 3240.0 1628.0 C 3320.0 1628.0, 3320.0 1040.0, 3240.0 1040.0" fill="none" stroke="#be123c" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-auth---support)"/>
+<path d="M 3240.0 1800.0 C 3320.0 1800.0, 3320.0 264.0, 3240.0 264.0" fill="none" stroke="#be123c" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-auth---support)"/>
+<path d="M 3240.0 1824.0 C 3320.0 1824.0, 3320.0 796.0, 3240.0 796.0" fill="none" stroke="#be123c" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-auth---support)"/>
+<path d="M 2700.0 1848.0 C 2640.0 1848.0, 660.0 1672.0, 600.0 1672.0" fill="none" stroke="#be123c" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-auth---support)"/>
+<path d="M 2700.0 1872.0 C 2640.0 1872.0, 660.0 556.0, 600.0 556.0" fill="none" stroke="#be123c" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-auth---support)"/>
+<path d="M 3240.0 2212.0 C 3320.0 2212.0, 3320.0 264.0, 3240.0 264.0" fill="none" stroke="#be123c" stroke-width="1.4" opacity="0.42" marker-end="url(#arrow-auth---support)"/>
+<rect x="60" y="130" width="540" height="260" rx="16" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<rect x="60" y="130" width="540" height="58" rx="16" fill="#ecfeff" stroke="#0f766e" stroke-width="0"/>
+<text x="76" y="154" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#0f766e">Classifier</text>
+<text x="76" y="173" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#334155">classifier</text>
+<text x="76" y="210" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">created_at : DateTimeField</text>
+<text x="76" y="234" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">updated_at : DateTimeField</text>
+<text x="76" y="258" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#be123c">[PK] id : BigAutoField</text>
+<text x="76" y="282" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">hemis_id : BigIntegerField</text>
+<text x="76" y="306" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">name : CharField</text>
+<text x="76" y="330" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">classifier : CharField</text>
+<text x="76" y="354" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">version : IntegerField</text>
+<rect x="60" y="422" width="540" height="332" rx="16" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<rect x="60" y="422" width="540" height="58" rx="16" fill="#ecfeff" stroke="#0f766e" stroke-width="0"/>
+<text x="76" y="446" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#0f766e">Reference</text>
+<text x="76" y="465" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#334155">reference</text>
+<text x="76" y="502" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">created_at : DateTimeField</text>
+<text x="76" y="526" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">updated_at : DateTimeField</text>
+<text x="76" y="550" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#be123c">[PK] id : BigAutoField</text>
+<text x="76" y="574" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">hemis_id : CharField</text>
+<text x="76" y="598" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">code : CharField</text>
+<text x="76" y="622" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">name : CharField</text>
+<text x="76" y="646" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">parent : CharField</text>
+<text x="76" y="670" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">active : BooleanField</text>
+<text x="76" y="694" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">extra_data : JSONField</text>
+<text x="76" y="718" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] classifier_id : ForeignKey -&gt; classifier</text>
+<rect x="60" y="786" width="540" height="284" rx="16" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<rect x="60" y="786" width="540" height="58" rx="16" fill="#ecfeff" stroke="#0f766e" stroke-width="0"/>
+<text x="76" y="810" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#0f766e">University</text>
+<text x="76" y="829" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#334155">university</text>
+<text x="76" y="866" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">created_at : DateTimeField</text>
+<text x="76" y="890" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">updated_at : DateTimeField</text>
+<text x="76" y="914" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#be123c">[PK] id : BigAutoField</text>
+<text x="76" y="938" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">name : CharField</text>
+<text x="76" y="962" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">api_key : CharField</text>
+<text x="76" y="986" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">api_url : CharField</text>
+<text x="76" y="1010" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">logo : CharField</text>
+<text x="76" y="1034" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">location : CharField</text>
+<rect x="60" y="1102" width="540" height="404" rx="16" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<rect x="60" y="1102" width="540" height="58" rx="16" fill="#ecfeff" stroke="#0f766e" stroke-width="0"/>
+<text x="76" y="1126" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#0f766e">Building</text>
+<text x="76" y="1145" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#334155">building</text>
+<text x="76" y="1182" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">created_at : DateTimeField</text>
+<text x="76" y="1206" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">updated_at : DateTimeField</text>
+<text x="76" y="1230" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#be123c">[PK] id : BigAutoField</text>
+<text x="76" y="1254" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">hemis_id : BigIntegerField</text>
+<text x="76" y="1278" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">name : CharField</text>
+<text x="76" y="1302" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">is_active : BooleanField</text>
+<text x="76" y="1326" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">camera_count : IntegerField</text>
+<text x="76" y="1350" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">active_camera_count : IntegerField</text>
+<text x="76" y="1374" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">person_count : IntegerField</text>
+<text x="76" y="1398" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">active_person_count : IntegerField</text>
+<text x="76" y="1422" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">max_floor_count : IntegerField</text>
+<text x="76" y="1446" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">min_floor_count : IntegerField</text>
+<text x="76" y="1470" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] university_id : ForeignKey -&gt; university</text>
+<rect x="60" y="1538" width="540" height="332" rx="16" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<rect x="60" y="1538" width="540" height="58" rx="16" fill="#ecfeff" stroke="#0f766e" stroke-width="0"/>
+<text x="76" y="1562" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#0f766e">Department</text>
+<text x="76" y="1581" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#334155">department</text>
+<text x="76" y="1618" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">created_at : DateTimeField</text>
+<text x="76" y="1642" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">updated_at : DateTimeField</text>
+<text x="76" y="1666" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#be123c">[PK] id : BigAutoField</text>
+<text x="76" y="1690" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">hemis_id : BigIntegerField</text>
+<text x="76" y="1714" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">name : CharField</text>
+<text x="76" y="1738" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">code : CharField</text>
+<text x="76" y="1762" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">parent : BigIntegerField</text>
+<text x="76" y="1786" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">active : BooleanField</text>
+<text x="76" y="1810" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] localityType_id : ForeignKey -&gt; reference</text>
+<text x="76" y="1834" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] structureType_id : ForeignKey -&gt; reference</text>
+<rect x="60" y="1902" width="540" height="476" rx="16" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<rect x="60" y="1902" width="540" height="58" rx="16" fill="#ecfeff" stroke="#0f766e" stroke-width="0"/>
+<text x="76" y="1926" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#0f766e">Auditorium</text>
+<text x="76" y="1945" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#334155">auditorium</text>
+<text x="76" y="1982" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">created_at : DateTimeField</text>
+<text x="76" y="2006" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">updated_at : DateTimeField</text>
+<text x="76" y="2030" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#be123c">[PK] id : BigAutoField</text>
+<text x="76" y="2054" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">hemis_id : BigIntegerField</text>
+<text x="76" y="2078" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] building_id : ForeignKey -&gt; building</text>
+<text x="76" y="2102" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">code : CharField</text>
+<text x="76" y="2126" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">name : CharField</text>
+<text x="76" y="2150" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] auditoriumType_id : ForeignKey -&gt; reference</text>
+<text x="76" y="2174" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">volume : IntegerField</text>
+<text x="76" y="2198" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">floor : IntegerField</text>
+<text x="76" y="2222" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">is_active : BooleanField</text>
+<text x="76" y="2246" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">camera_count : IntegerField</text>
+<text x="76" y="2270" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">active_camera_count : IntegerField</text>
+<text x="76" y="2294" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">person_count : IntegerField</text>
+<text x="76" y="2318" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">active_person_count : IntegerField</text>
+<text x="76" y="2342" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">hemis_status : CharField</text>
+<rect x="720" y="130" width="540" height="836" rx="16" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+<rect x="720" y="130" width="540" height="58" rx="16" fill="#eff6ff" stroke="#1d4ed8" stroke-width="0"/>
+<text x="736" y="154" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#1d4ed8">Employee</text>
+<text x="736" y="173" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#334155">employee</text>
+<text x="736" y="210" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">created_at : DateTimeField</text>
+<text x="736" y="234" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">updated_at : DateTimeField</text>
+<text x="736" y="258" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#be123c">[PK] id : BigAutoField</text>
+<text x="736" y="282" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">hemis_id : BigIntegerField</text>
+<text x="736" y="306" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">full_name : CharField</text>
+<text x="736" y="330" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">first_name : CharField</text>
+<text x="736" y="354" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">second_name : CharField</text>
+<text x="736" y="378" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">third_name : CharField</text>
+<text x="736" y="402" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">short_name : CharField</text>
+<text x="736" y="426" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] department_id : ForeignKey -&gt; department</text>
+<text x="736" y="450" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] faculty_id : ForeignKey -&gt; department</text>
+<text x="736" y="474" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] academicDegree_id : ForeignKey -&gt; reference</text>
+<text x="736" y="498" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] academicRank_id : ForeignKey -&gt; reference</text>
+<text x="736" y="522" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] employeeStatus_id : ForeignKey -&gt; reference</text>
+<text x="736" y="546" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] employeeType_id : ForeignKey -&gt; reference</text>
+<text x="736" y="570" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] employmentForm_id : ForeignKey -&gt; reference</text>
+<text x="736" y="594" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] employmentStaff_id : ForeignKey -&gt; reference</text>
+<text x="736" y="618" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] staffPosition_id : ForeignKey -&gt; reference</text>
+<text x="736" y="642" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">birth_date : BigIntegerField</text>
+<text x="736" y="666" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">contract_date : BigIntegerField</text>
+<text x="736" y="690" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">contract_number : CharField</text>
+<text x="736" y="714" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">decree_date : BigIntegerField</text>
+<text x="736" y="738" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">decree_number : CharField</text>
+<text x="736" y="762" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">employee_id_number : CharField</text>
+<text x="736" y="786" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] gender_id : ForeignKey -&gt; reference</text>
+<text x="736" y="810" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">hash : CharField</text>
+<text x="736" y="834" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">image : CharField</text>
+<text x="736" y="858" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">meta_id : BigIntegerField</text>
+<text x="736" y="882" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">speciality : CharField</text>
+<text x="736" y="906" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">year_of_enter : BigIntegerField</text>
+<text x="736" y="930" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">hemis_status : CharField</text>
+<rect x="720" y="998" width="540" height="308" rx="16" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+<rect x="720" y="998" width="540" height="58" rx="16" fill="#eff6ff" stroke="#1d4ed8" stroke-width="0"/>
+<text x="736" y="1022" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#1d4ed8">StudentGroup</text>
+<text x="736" y="1041" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#334155">group</text>
+<text x="736" y="1078" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">created_at : DateTimeField</text>
+<text x="736" y="1102" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">updated_at : DateTimeField</text>
+<text x="736" y="1126" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#be123c">[PK] id : BigAutoField</text>
+<text x="736" y="1150" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">hemis_id : BigIntegerField</text>
+<text x="736" y="1174" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">name : CharField</text>
+<text x="736" y="1198" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] department_id : ForeignKey -&gt; department</text>
+<text x="736" y="1222" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] specialty_id : ForeignKey -&gt; reference</text>
+<text x="736" y="1246" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] tutor_id : ForeignKey -&gt; employee</text>
+<text x="736" y="1270" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">hemis_status : CharField</text>
+<rect x="720" y="1338" width="540" height="1220" rx="16" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+<rect x="720" y="1338" width="540" height="58" rx="16" fill="#eff6ff" stroke="#1d4ed8" stroke-width="0"/>
+<text x="736" y="1362" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#1d4ed8">Student</text>
+<text x="736" y="1381" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#334155">student</text>
+<text x="736" y="1418" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">created_at : DateTimeField</text>
+<text x="736" y="1442" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">updated_at : DateTimeField</text>
+<text x="736" y="1466" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#be123c">[PK] id : BigAutoField</text>
+<text x="736" y="1490" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">hemis_id : BigIntegerField</text>
+<text x="736" y="1514" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] department_id : ForeignKey -&gt; department</text>
+<text x="736" y="1538" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] group_id : ForeignKey -&gt; group</text>
+<text x="736" y="1562" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] semester_id : ForeignKey -&gt; reference</text>
+<text x="736" y="1586" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] specialty_id : ForeignKey -&gt; reference</text>
+<text x="736" y="1610" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] university_id : ForeignKey -&gt; reference</text>
+<text x="736" y="1634" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">curriculum_id : BigIntegerField</text>
+<text x="736" y="1658" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">full_name : CharField</text>
+<text x="736" y="1682" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] accommodation_id : ForeignKey -&gt; reference</text>
+<text x="736" y="1706" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">avg_gpa : FloatField</text>
+<text x="736" y="1730" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">avg_grade : FloatField</text>
+<text x="736" y="1754" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">birth_date : BigIntegerField</text>
+<text x="736" y="1778" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] citizenship_id : ForeignKey -&gt; reference</text>
+<text x="736" y="1802" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] currentDistrict_id : ForeignKey -&gt; reference</text>
+<text x="736" y="1826" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] currentProvince_id : ForeignKey -&gt; reference</text>
+<text x="736" y="1850" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] currentTerrain_id : ForeignKey -&gt; reference</text>
+<text x="736" y="1874" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] educationForm_id : ForeignKey -&gt; reference</text>
+<text x="736" y="1898" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] educationType_id : ForeignKey -&gt; reference</text>
+<text x="736" y="1922" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] educationYear_id : ForeignKey -&gt; reference</text>
+<text x="736" y="1946" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] gender_id : ForeignKey -&gt; reference</text>
+<text x="736" y="1970" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] level_id : ForeignKey -&gt; reference</text>
+<text x="736" y="1994" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] paymentForm_id : ForeignKey -&gt; reference</text>
+<text x="736" y="2018" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] province_id : ForeignKey -&gt; reference</text>
+<text x="736" y="2042" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] socialCategory_id : ForeignKey -&gt; reference</text>
+<text x="736" y="2066" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] studentStatus_id : ForeignKey -&gt; reference</text>
+<text x="736" y="2090" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] studentType_id : ForeignKey -&gt; reference</text>
+<text x="736" y="2114" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">student_id_number : CharField</text>
+<text x="736" y="2138" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] terrain_id : ForeignKey -&gt; reference</text>
+<text x="736" y="2162" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] country_id : ForeignKey -&gt; reference</text>
+<text x="736" y="2186" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] district_id : ForeignKey -&gt; reference</text>
+<text x="736" y="2210" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">first_name : CharField</text>
+<text x="736" y="2234" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">second_name : CharField</text>
+<text x="736" y="2258" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">third_name : CharField</text>
+<text x="736" y="2282" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">short_name : CharField</text>
+<text x="736" y="2306" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">hash : CharField</text>
+<text x="736" y="2330" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">image : CharField</text>
+<text x="736" y="2354" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">is_graduate : BooleanField</text>
+<text x="736" y="2378" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">other : CharField</text>
+<text x="736" y="2402" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">roommate_count : BigIntegerField</text>
+<text x="736" y="2426" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">total_acload : BigIntegerField</text>
+<text x="736" y="2450" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">total_credit : BigIntegerField</text>
+<text x="736" y="2474" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">validate_url : CharField</text>
+<text x="736" y="2498" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">year_of_enter : BigIntegerField</text>
+<text x="736" y="2522" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">hemis_status : CharField</text>
+<rect x="720" y="2590" width="540" height="308" rx="16" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+<rect x="720" y="2590" width="540" height="58" rx="16" fill="#eff6ff" stroke="#1d4ed8" stroke-width="0"/>
+<text x="736" y="2614" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#1d4ed8">Subject</text>
+<text x="736" y="2633" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#334155">subject</text>
+<text x="736" y="2670" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">created_at : DateTimeField</text>
+<text x="736" y="2694" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">updated_at : DateTimeField</text>
+<text x="736" y="2718" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#be123c">[PK] id : BigAutoField</text>
+<text x="736" y="2742" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">hemis_id : BigIntegerField</text>
+<text x="736" y="2766" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">code : CharField</text>
+<text x="736" y="2790" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">name : CharField</text>
+<text x="736" y="2814" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">active : BooleanField</text>
+<text x="736" y="2838" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] educationType_id : ForeignKey -&gt; reference</text>
+<text x="736" y="2862" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] subjectGroup_id : ForeignKey -&gt; reference</text>
+<rect x="1380" y="130" width="540" height="452" rx="16" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+<rect x="1380" y="130" width="540" height="58" rx="16" fill="#f5f3ff" stroke="#7c3aed" stroke-width="0"/>
+<text x="1396" y="154" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#7c3aed">Schedule</text>
+<text x="1396" y="173" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#334155">schedule</text>
+<text x="1396" y="210" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">created_at : DateTimeField</text>
+<text x="1396" y="234" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">updated_at : DateTimeField</text>
+<text x="1396" y="258" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#be123c">[PK] id : BigAutoField</text>
+<text x="1396" y="282" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">hemis_id : BigIntegerField</text>
+<text x="1396" y="306" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">lessonPair : JSONField</text>
+<text x="1396" y="330" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">lesson_date : BigIntegerField</text>
+<text x="1396" y="354" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] auditorium_id : ForeignKey -&gt; auditorium</text>
+<text x="1396" y="378" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] department_id : ForeignKey -&gt; department</text>
+<text x="1396" y="402" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] employee_id : ForeignKey -&gt; employee</text>
+<text x="1396" y="426" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] faculty_id : ForeignKey -&gt; department</text>
+<text x="1396" y="450" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] group_id : ForeignKey -&gt; group</text>
+<text x="1396" y="474" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] semester_id : ForeignKey -&gt; reference</text>
+<text x="1396" y="498" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] subject_id : ForeignKey -&gt; subject</text>
+<text x="1396" y="522" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] trainingType_id : ForeignKey -&gt; reference</text>
+<text x="1396" y="546" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">hemis_status : CharField</text>
+<rect x="1380" y="614" width="540" height="380" rx="16" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+<rect x="1380" y="614" width="540" height="58" rx="16" fill="#f5f3ff" stroke="#7c3aed" stroke-width="0"/>
+<text x="1396" y="638" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#7c3aed">AiAttendance</text>
+<text x="1396" y="657" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#334155">ai_attendance</text>
+<text x="1396" y="694" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">created_at : DateTimeField</text>
+<text x="1396" y="718" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">updated_at : DateTimeField</text>
+<text x="1396" y="742" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#be123c">[PK] id : BigAutoField</text>
+<text x="1396" y="766" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">image : CharField</text>
+<text x="1396" y="790" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">image_base64 : TextField</text>
+<text x="1396" y="814" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] student_id : ForeignKey -&gt; student</text>
+<text x="1396" y="838" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] schedule_id : ForeignKey -&gt; schedule</text>
+<text x="1396" y="862" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">arrived_time : BigIntegerField</text>
+<text x="1396" y="886" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">lesson_time : BigIntegerField</text>
+<text x="1396" y="910" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">lesson_date : BigIntegerField</text>
+<text x="1396" y="934" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">is_late : BooleanField</text>
+<text x="1396" y="958" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">requested : BooleanField</text>
+<rect x="1380" y="1026" width="540" height="332" rx="16" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+<rect x="1380" y="1026" width="540" height="58" rx="16" fill="#f5f3ff" stroke="#7c3aed" stroke-width="0"/>
+<text x="1396" y="1050" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#7c3aed">AiAttendanceEmployee</text>
+<text x="1396" y="1069" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#334155">ai_attendance_employee</text>
+<text x="1396" y="1106" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">created_at : DateTimeField</text>
+<text x="1396" y="1130" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">updated_at : DateTimeField</text>
+<text x="1396" y="1154" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#be123c">[PK] id : BigAutoField</text>
+<text x="1396" y="1178" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">image : CharField</text>
+<text x="1396" y="1202" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] employee_id : ForeignKey -&gt; employee</text>
+<text x="1396" y="1226" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] schedule_id : ForeignKey -&gt; schedule</text>
+<text x="1396" y="1250" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">arrived_time : BigIntegerField</text>
+<text x="1396" y="1274" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">lesson_time : BigIntegerField</text>
+<text x="1396" y="1298" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">lesson_date : BigIntegerField</text>
+<text x="1396" y="1322" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">is_late : BooleanField</text>
+<rect x="1380" y="1390" width="540" height="476" rx="16" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+<rect x="1380" y="1390" width="540" height="58" rx="16" fill="#f5f3ff" stroke="#7c3aed" stroke-width="0"/>
+<text x="1396" y="1414" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#7c3aed">AiAttendanceFinal</text>
+<text x="1396" y="1433" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#334155">ai_attendance_final</text>
+<text x="1396" y="1470" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">created_at : DateTimeField</text>
+<text x="1396" y="1494" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">updated_at : DateTimeField</text>
+<text x="1396" y="1518" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#be123c">[PK] id : BigAutoField</text>
+<text x="1396" y="1542" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] ai_attendance_id : OneToOneField -&gt; ai_attendance</text>
+<text x="1396" y="1566" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">image : CharField</text>
+<text x="1396" y="1590" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">image_base64 : TextField</text>
+<text x="1396" y="1614" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] schedule_id : ForeignKey -&gt; schedule</text>
+<text x="1396" y="1638" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] student_id : ForeignKey -&gt; student</text>
+<text x="1396" y="1662" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">camera_id : BigIntegerField</text>
+<text x="1396" y="1686" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">timestamp : BigIntegerField</text>
+<text x="1396" y="1710" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">similarity : FloatField</text>
+<text x="1396" y="1734" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">status : CharField</text>
+<text x="1396" y="1758" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">source : CharField</text>
+<text x="1396" y="1782" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">needs_review : BooleanField</text>
+<text x="1396" y="1806" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">confirmed_by : BigIntegerField</text>
+<text x="1396" y="1830" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">confirmed_at : DateTimeField</text>
+<rect x="1380" y="1898" width="540" height="308" rx="16" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+<rect x="1380" y="1898" width="540" height="58" rx="16" fill="#f5f3ff" stroke="#7c3aed" stroke-width="0"/>
+<text x="1396" y="1922" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#7c3aed">Attendance</text>
+<text x="1396" y="1941" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#334155">attendance</text>
+<text x="1396" y="1978" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">created_at : DateTimeField</text>
+<text x="1396" y="2002" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">updated_at : DateTimeField</text>
+<text x="1396" y="2026" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#be123c">[PK] id : BigAutoField</text>
+<text x="1396" y="2050" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">hemis_id : BigIntegerField</text>
+<text x="1396" y="2074" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] student_id : ForeignKey -&gt; student</text>
+<text x="1396" y="2098" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] schedule_id : ForeignKey -&gt; schedule</text>
+<text x="1396" y="2122" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">absent_off : IntegerField</text>
+<text x="1396" y="2146" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">absent_on : IntegerField</text>
+<text x="1396" y="2170" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">lesson_date : IntegerField</text>
+<rect x="2040" y="130" width="540" height="308" rx="16" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+<rect x="2040" y="130" width="540" height="58" rx="16" fill="#fff7ed" stroke="#ea580c" stroke-width="0"/>
+<text x="2056" y="154" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#ea580c">FaceData</text>
+<text x="2056" y="173" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#334155">face_data</text>
+<text x="2056" y="210" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">created_at : DateTimeField</text>
+<text x="2056" y="234" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">updated_at : DateTimeField</text>
+<text x="2056" y="258" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#be123c">[PK] id : BigAutoField</text>
+<text x="2056" y="282" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] student_id : ForeignKey -&gt; student</text>
+<text x="2056" y="306" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] employee_id : ForeignKey -&gt; employee</text>
+<text x="2056" y="330" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">image : CharField</text>
+<text x="2056" y="354" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">embedding : JSONField</text>
+<text x="2056" y="378" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">new_embedding : JSONField</text>
+<text x="2056" y="402" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">arcface_embedding : JSONField</text>
+<rect x="2040" y="470" width="540" height="476" rx="16" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+<rect x="2040" y="470" width="540" height="58" rx="16" fill="#fff7ed" stroke="#ea580c" stroke-width="0"/>
+<text x="2056" y="494" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#ea580c">Camera</text>
+<text x="2056" y="513" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#334155">cameras</text>
+<text x="2056" y="550" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">created_at : DateTimeField</text>
+<text x="2056" y="574" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">updated_at : DateTimeField</text>
+<text x="2056" y="598" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#be123c">[PK] id : AutoField</text>
+<text x="2056" y="622" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">name : TextField</text>
+<text x="2056" y="646" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">ip_address : TextField</text>
+<text x="2056" y="670" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">username : TextField</text>
+<text x="2056" y="694" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">password : TextField</text>
+<text x="2056" y="718" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">rtsp_url_format : CharField</text>
+<text x="2056" y="742" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">camera_number : TextField</text>
+<text x="2056" y="766" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">stream_quality : IntegerField</text>
+<text x="2056" y="790" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">owner_id : IntegerField</text>
+<text x="2056" y="814" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">port : IntegerField</text>
+<text x="2056" y="838" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">path : TextField</text>
+<text x="2056" y="862" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">channel : IntegerField</text>
+<text x="2056" y="886" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">is_main_stream : BooleanField</text>
+<text x="2056" y="910" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">skud_device_id : CharField</text>
+<rect x="2040" y="978" width="540" height="668" rx="16" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+<rect x="2040" y="978" width="540" height="58" rx="16" fill="#fff7ed" stroke="#ea580c" stroke-width="0"/>
+<text x="2056" y="1002" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#ea580c">SmartCamera</text>
+<text x="2056" y="1021" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#334155">smart_cameras</text>
+<text x="2056" y="1058" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">created_at : DateTimeField</text>
+<text x="2056" y="1082" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">updated_at : DateTimeField</text>
+<text x="2056" y="1106" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#be123c">[PK] id : AutoField</text>
+<text x="2056" y="1130" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">name : TextField</text>
+<text x="2056" y="1154" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">device_id : TextField</text>
+<text x="2056" y="1178" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">device_mac : TextField</text>
+<text x="2056" y="1202" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">lib_platform_version : TextField</text>
+<text x="2056" y="1226" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">software_version : TextField</text>
+<text x="2056" y="1250" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">lib_ai_version : TextField</text>
+<text x="2056" y="1274" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">device_ip : TextField</text>
+<text x="2056" y="1298" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">time_stamp : TextField</text>
+<text x="2056" y="1322" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">rtsp_url_format : CharField</text>
+<text x="2056" y="1346" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">hearbeat : TextField</text>
+<text x="2056" y="1370" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">login : TextField</text>
+<text x="2056" y="1394" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">password : TextField</text>
+<text x="2056" y="1418" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] auditorium_id : ForeignKey -&gt; auditorium</text>
+<text x="2056" y="1442" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">device_name : TextField</text>
+<text x="2056" y="1466" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">device_lan : TextField</text>
+<text x="2056" y="1490" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">device_lon : TextField</text>
+<text x="2056" y="1514" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">distance : FloatField</text>
+<text x="2056" y="1538" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">port : IntegerField</text>
+<text x="2056" y="1562" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">path : TextField</text>
+<text x="2056" y="1586" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">channel : IntegerField</text>
+<text x="2056" y="1610" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">is_main_stream : BooleanField</text>
+<rect x="2040" y="1678" width="540" height="140" rx="16" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+<rect x="2040" y="1678" width="540" height="58" rx="16" fill="#fff7ed" stroke="#ea580c" stroke-width="0"/>
+<text x="2056" y="1702" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#ea580c">AuditoriumCamera</text>
+<text x="2056" y="1721" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#334155">auditorium_camera</text>
+<text x="2056" y="1758" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#7c3aed">[PK FK] auditorium_id : ForeignKey -&gt; auditorium</text>
+<text x="2056" y="1782" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#7c3aed">[PK FK] camera_id : ForeignKey -&gt; cameras</text>
+<rect x="2040" y="1850" width="540" height="380" rx="16" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+<rect x="2040" y="1850" width="540" height="58" rx="16" fill="#fff7ed" stroke="#ea580c" stroke-width="0"/>
+<text x="2056" y="1874" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#ea580c">CameraRoi</text>
+<text x="2056" y="1893" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#334155">camera_rois</text>
+<text x="2056" y="1930" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#be123c">[PK] id : AutoField</text>
+<text x="2056" y="1954" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] camera_id : OneToOneField -&gt; cameras</text>
+<text x="2056" y="1978" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">image_url : TextField</text>
+<text x="2056" y="2002" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">roi_x : IntegerField</text>
+<text x="2056" y="2026" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">roi_y : IntegerField</text>
+<text x="2056" y="2050" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">roi_width : IntegerField</text>
+<text x="2056" y="2074" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">roi_height : IntegerField</text>
+<text x="2056" y="2098" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">frame_width : IntegerField</text>
+<text x="2056" y="2122" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">frame_height : IntegerField</text>
+<text x="2056" y="2146" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">created_at : DateTimeField</text>
+<text x="2056" y="2170" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">updated_at : DateTimeField</text>
+<text x="2056" y="2194" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] updated_by_id : ForeignKey -&gt; users</text>
+<rect x="2700" y="130" width="540" height="500" rx="16" fill="#ffffff" stroke="#be123c" stroke-width="2"/>
+<rect x="2700" y="130" width="540" height="58" rx="16" fill="#fff1f2" stroke="#be123c" stroke-width="0"/>
+<text x="2716" y="154" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#be123c">LegacyUser</text>
+<text x="2716" y="173" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#334155">users</text>
+<text x="2716" y="210" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">created_at : DateTimeField</text>
+<text x="2716" y="234" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">updated_at : DateTimeField</text>
+<text x="2716" y="258" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#be123c">[PK] id : AutoField</text>
+<text x="2716" y="282" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">username : TextField</text>
+<text x="2716" y="306" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">email : TextField</text>
+<text x="2716" y="330" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">hashed_password : TextField</text>
+<text x="2716" y="354" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">is_active : BooleanField</text>
+<text x="2716" y="378" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">is_verified : BooleanField</text>
+<text x="2716" y="402" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">last_login : DateTimeField</text>
+<text x="2716" y="426" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">password_last_updated : DateTimeField</text>
+<text x="2716" y="450" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">failed_login_attempts : IntegerField</text>
+<text x="2716" y="474" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">is_deleted : BooleanField</text>
+<text x="2716" y="498" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">image_verified : BooleanField</text>
+<text x="2716" y="522" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">deleted_at : DateTimeField</text>
+<text x="2716" y="546" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">profile_type : CharField</text>
+<text x="2716" y="570" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] employee_id : OneToOneField -&gt; employee</text>
+<text x="2716" y="594" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] student_id : OneToOneField -&gt; student</text>
+<rect x="2700" y="662" width="540" height="212" rx="16" fill="#ffffff" stroke="#be123c" stroke-width="2"/>
+<rect x="2700" y="662" width="540" height="58" rx="16" fill="#fff1f2" stroke="#be123c" stroke-width="0"/>
+<text x="2716" y="686" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#be123c">Role</text>
+<text x="2716" y="705" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#334155">roles</text>
+<text x="2716" y="742" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">created_at : DateTimeField</text>
+<text x="2716" y="766" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">updated_at : DateTimeField</text>
+<text x="2716" y="790" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#be123c">[PK] id : AutoField</text>
+<text x="2716" y="814" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">name : TextField</text>
+<text x="2716" y="838" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">color : TextField</text>
+<rect x="2700" y="906" width="540" height="236" rx="16" fill="#ffffff" stroke="#be123c" stroke-width="2"/>
+<rect x="2700" y="906" width="540" height="58" rx="16" fill="#fff1f2" stroke="#be123c" stroke-width="0"/>
+<text x="2716" y="930" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#be123c">Permission</text>
+<text x="2716" y="949" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#334155">permissions</text>
+<text x="2716" y="986" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">created_at : DateTimeField</text>
+<text x="2716" y="1010" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">updated_at : DateTimeField</text>
+<text x="2716" y="1034" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#be123c">[PK] id : AutoField</text>
+<text x="2716" y="1058" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">name : TextField</text>
+<text x="2716" y="1082" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">source : TextField</text>
+<text x="2716" y="1106" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">description : TextField</text>
+<rect x="2700" y="1174" width="540" height="140" rx="16" fill="#ffffff" stroke="#be123c" stroke-width="2"/>
+<rect x="2700" y="1174" width="540" height="58" rx="16" fill="#fff1f2" stroke="#be123c" stroke-width="0"/>
+<text x="2716" y="1198" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#be123c">RolePermission</text>
+<text x="2716" y="1217" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#334155">role_permissions</text>
+<text x="2716" y="1254" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#7c3aed">[PK FK] role_id : ForeignKey -&gt; roles</text>
+<text x="2716" y="1278" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#7c3aed">[PK FK] permission_id : ForeignKey -&gt; permissions</text>
+<rect x="2700" y="1346" width="540" height="140" rx="16" fill="#ffffff" stroke="#be123c" stroke-width="2"/>
+<rect x="2700" y="1346" width="540" height="58" rx="16" fill="#fff1f2" stroke="#be123c" stroke-width="0"/>
+<text x="2716" y="1370" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#be123c">UserRole</text>
+<text x="2716" y="1389" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#334155">user_roles</text>
+<text x="2716" y="1426" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#7c3aed">[PK FK] user_id : ForeignKey -&gt; users</text>
+<text x="2716" y="1450" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#7c3aed">[PK FK] role_id : ForeignKey -&gt; roles</text>
+<rect x="2700" y="1518" width="540" height="140" rx="16" fill="#ffffff" stroke="#be123c" stroke-width="2"/>
+<rect x="2700" y="1518" width="540" height="58" rx="16" fill="#fff1f2" stroke="#be123c" stroke-width="0"/>
+<text x="2716" y="1542" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#be123c">UserPermission</text>
+<text x="2716" y="1561" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#334155">user_permissions</text>
+<text x="2716" y="1598" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#7c3aed">[PK FK] user_id : ForeignKey -&gt; users</text>
+<text x="2716" y="1622" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#7c3aed">[PK FK] permission_id : ForeignKey -&gt; permissions</text>
+<rect x="2700" y="1690" width="540" height="284" rx="16" fill="#ffffff" stroke="#be123c" stroke-width="2"/>
+<rect x="2700" y="1690" width="540" height="58" rx="16" fill="#fff1f2" stroke="#be123c" stroke-width="0"/>
+<text x="2716" y="1714" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#be123c">UserRoleScope</text>
+<text x="2716" y="1733" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#334155">user_role_scopes</text>
+<text x="2716" y="1770" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#be123c">[PK] id : BigAutoField</text>
+<text x="2716" y="1794" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] user_id : ForeignKey -&gt; users</text>
+<text x="2716" y="1818" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] role_id : ForeignKey -&gt; roles</text>
+<text x="2716" y="1842" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] department_id : ForeignKey -&gt; department</text>
+<text x="2716" y="1866" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] speciality_id : ForeignKey -&gt; reference</text>
+<text x="2716" y="1890" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">is_active : BooleanField</text>
+<text x="2716" y="1914" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">created_at : DateTimeField</text>
+<text x="2716" y="1938" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">updated_at : DateTimeField</text>
+<rect x="2700" y="2006" width="540" height="236" rx="16" fill="#ffffff" stroke="#be123c" stroke-width="2"/>
+<rect x="2700" y="2006" width="540" height="58" rx="16" fill="#fff1f2" stroke="#be123c" stroke-width="0"/>
+<text x="2716" y="2030" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#be123c">Support</text>
+<text x="2716" y="2049" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#334155">supports</text>
+<text x="2716" y="2086" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#be123c">[PK] id : AutoField</text>
+<text x="2716" y="2110" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">title : TextField</text>
+<text x="2716" y="2134" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">description : TextField</text>
+<text x="2716" y="2158" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">status : IntegerField</text>
+<text x="2716" y="2182" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#0f172a">image : TextField</text>
+<text x="2716" y="2206" font-family="Menlo, Monaco, Consolas, monospace" font-size="12" fill="#1d4ed8">[FK] user_id : ForeignKey -&gt; users</text>
+</svg>

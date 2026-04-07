@@ -1,0 +1,114 @@
+{% extends "legacy_data/control_panel/base.html" %}
+
+{% block title %}{{ table_config.title }} | Control Panel{% endblock %}
+
+{% block content %}
+    <div class="page-top">
+        <div>
+            <h1>{{ table_config.title }}</h1>
+            <div class="page-desc">
+                {{ table_config.description }} | Rows: {{ total_objects }}
+                {% if not can_write %}
+                    | Read-only mapping table
+                {% endif %}
+            </div>
+        </div>
+        <div class="actions">
+            <a class="cp-btn" href="{{ back_url }}">Dashboard</a>
+            {% if create_url %}
+                <a class="cp-btn primary" href="{{ create_url }}">+ Yangi yozuv</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <form method="get" style="margin-bottom:18px;">
+        <div class="form-grid">
+            <div class="form-group full">
+                <input
+                    class="cp-input"
+                    type="text"
+                    name="q"
+                    value="{{ search_query }}"
+                    placeholder="Qidirish..."
+                >
+            </div>
+        </div>
+        <div class="actions" style="justify-content:flex-start;margin-top:12px;">
+            <button class="cp-btn primary" type="submit">Search</button>
+            <a class="cp-btn" href="{% url 'control-panel-table-page' table_slug=table_config.slug %}">Tozalash</a>
+        </div>
+    </form>
+
+    <div class="table-box">
+        <table>
+            <thead>
+                <tr>
+                    {% if can_write %}
+                        <th>Action</th>
+                    {% endif %}
+                    {% for column in columns %}
+                        <th>{{ column }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                    <tr>
+                        {% if can_write %}
+                            <td>
+                                {% if row.detail_url %}
+                                    <a class="cp-btn" href="{{ row.detail_url }}">Ochish</a>
+                                {% else %}
+                                    <span class="muted">-</span>
+                                {% endif %}
+                            </td>
+                        {% endif %}
+                        {% for cell in row.cells %}
+                            <td>
+                                {% if cell.kind == "image" %}
+                                    <img
+                                        class="face-shot"
+                                        src="data:image/jpeg;base64,{{ cell.value }}"
+                                        alt="snapshot"
+                                    >
+                                {% elif cell.kind == "badge" %}
+                                    <span class="cp-badge">{{ cell.value }}</span>
+                                {% elif cell.kind == "json" %}
+                                    <span class="json-cell">{{ cell.value }}</span>
+                                {% elif cell.kind == "vector" %}
+                                    <span class="vector-cell">{{ cell.value }}</span>
+                                {% elif cell.kind == "muted" %}
+                                    <span class="muted">{{ cell.value }}</span>
+                                {% elif cell.kind == "link" and cell.url %}
+                                    <a class="relation-link" href="{{ cell.url }}">{{ cell.value }}</a>
+                                {% else %}
+                                    <span class="text-cell">{{ cell.value }}</span>
+                                {% endif %}
+                            </td>
+                        {% endfor %}
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="{% if can_write %}{{ columns|length|add:'1' }}{% else %}{{ columns|length }}{% endif %}" class="muted">
+                            Bu table uchun ma'lumot topilmadi.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="pagination">
+        <div>
+            Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+        </div>
+        <div class="actions">
+            {% if page_obj.has_previous %}
+                <a class="cp-btn" href="?q={{ search_query|urlencode }}&page={{ page_obj.previous_page_number }}">Oldingi</a>
+            {% endif %}
+            {% if page_obj.has_next %}
+                <a class="cp-btn" href="?q={{ search_query|urlencode }}&page={{ page_obj.next_page_number }}">Keyingi</a>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

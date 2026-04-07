@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="uz">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Attendance Data Overview</title>
+    {% include "legacy_data/partials/theme_bootstrap.html" %}
+    <style>
+        html[data-theme="dark"] {
+            --bg: #041018;
+            --panel: linear-gradient(180deg, rgba(9, 23, 35, 0.96), rgba(4, 16, 24, 0.99));
+            --panel-soft: rgba(10, 24, 37, 0.88);
+            --border: #1d3344;
+            --text: #e4f0f8;
+            --muted: #8ea8bc;
+            --accent: #14b8a6;
+            --accent-soft: rgba(20, 184, 166, 0.13);
+            --link: #67e8f9;
+            --ok: #22c55e;
+            --warn: #f59e0b;
+            --danger: #fb7185;
+            --surface:
+                radial-gradient(circle at top left, rgba(20, 184, 166, 0.14), transparent 24%),
+                radial-gradient(circle at top right, rgba(34, 197, 94, 0.12), transparent 30%),
+                #041018;
+        }
+        html[data-theme="light"] {
+            --bg: #eef6f7;
+            --panel: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(242, 249, 250, 0.96));
+            --panel-soft: rgba(255, 255, 255, 0.92);
+            --border: #d3e5e8;
+            --text: #102432;
+            --muted: #5f7686;
+            --accent: #0f766e;
+            --accent-soft: rgba(20, 184, 166, 0.12);
+            --link: #0f766e;
+            --ok: #15803d;
+            --warn: #b45309;
+            --danger: #be123c;
+            --surface:
+                radial-gradient(circle at top left, rgba(20, 184, 166, 0.1), transparent 28%),
+                radial-gradient(circle at top right, rgba(34, 197, 94, 0.08), transparent 34%),
+                #eef6f7;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: "Avenir Next", "Segoe UI", sans-serif;
+            background: var(--surface);
+            color: var(--text);
+        }
+        .wrap {
+            max-width: 1520px;
+            margin: 0 auto;
+            padding: 28px;
+        }
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+        h1 {
+            margin: 0 0 10px;
+            font-size: 40px;
+            line-height: 1.05;
+        }
+        .desc {
+            max-width: 860px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .actions a,
+        .theme-toggle,
+        .group-chip {
+            color: var(--link);
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--panel-soft);
+            padding: 10px 14px;
+            border-radius: 14px;
+        }
+        .theme-toggle {
+            font: inherit;
+            cursor: pointer;
+        }
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .metric,
+        .panel,
+        .summary-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+        }
+        .metric {
+            padding: 20px;
+        }
+        .metric .label,
+        .eyebrow {
+            color: var(--muted);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 10px;
+        }
+        .metric .value {
+            font-size: 34px;
+            font-weight: 800;
+        }
+        .metric .meta {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+        .section {
+            margin-top: 28px;
+        }
+        .section-title {
+            font-size: 26px;
+            margin: 0 0 10px;
+        }
+        .section-subtitle {
+            color: var(--muted);
+            margin-bottom: 14px;
+            line-height: 1.6;
+        }
+        .panel {
+            overflow: hidden;
+        }
+        .panel-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 18px 20px 0;
+            align-items: baseline;
+        }
+        .panel-title {
+            margin: 0;
+            font-size: 20px;
+        }
+        .panel-meta {
+            color: var(--muted);
+            font-size: 14px;
+        }
+        .panel-body {
+            padding: 18px 20px 20px;
+        }
+        .pill-row,
+        .chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .pill {
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+            border-radius: 999px;
+            padding: 8px 12px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .group-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 13px;
+        }
+        .group-chip.active {
+            color: var(--accent);
+            border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+            box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
+        }
+        .group-chip small {
+            color: var(--muted);
+        }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+        }
+        .summary-card {
+            padding: 18px;
+        }
+        .summary-card .value {
+            font-size: 30px;
+            font-weight: 800;
+        }
+        .summary-note {
+            margin-top: 14px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+        .two-up {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 18px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+            vertical-align: top;
+            font-size: 14px;
+        }
+        th {
+            color: var(--muted);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            background: rgba(148, 163, 184, 0.05);
+        }
+        .ok {
+            color: var(--ok);
+            font-weight: 700;
+        }
+        .warn {
+            color: var(--warn);
+            font-weight: 700;
+        }
+        .bad {
+            color: var(--danger);
+            font-weight: 700;
+        }
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid var(--border);
+            background: var(--panel-soft);
+        }
+        .status.complete {
+            color: var(--ok);
+        }
+        .status.live {
+            color: var(--warn);
+        }
+        .status.pending {
+            color: var(--muted);
+        }
+        .status.empty {
+            color: var(--danger);
+        }
+        .muted {
+            color: var(--muted);
+        }
+        .face-shot {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            display: block;
+        }
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .event-card {
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 14px;
+            background: color-mix(in srgb, var(--panel-soft) 96%, transparent);
+        }
+        .event-card-top {
+            display: flex;
+            gap: 12px;
+        }
+        .event-meta {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        .event-name {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .link-row a {
+            color: var(--link);
+            text-decoration: none;
+        }
+        @media (max-width: 1260px) {
+            .metrics {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+            .event-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .two-up {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 980px) {
+            .panel {
+                overflow-x: auto;
+            }
+            table {
+                min-width: 940px;
+            }
+            .summary-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (max-width: 720px) {
+            .wrap {
+                padding: 18px;
+            }
+            .hero {
+                flex-direction: column;
+            }
+            .metrics,
+            .summary-grid,
+            .event-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="hero">
+            <div>
+                <h1>Attendance Data Overview</h1>
+                <div class="desc">
+                    Bu sahifa tizimni serverga chiqarishdan oldingi asosiy tekshiruv nuqtasi:
+                    guruhlar, o‘quvchilar rosteri, haftalik dars jadvali, `arcface_embedding`
+                    tayyorligi, kamera-xona mapping va bugungi darslar bo‘yicha har-soatlik
+                    attendance summary bitta joyda ko‘rinadi. Production recognition uchun asosiy
+                    maydon `arcface_embedding`.
+                </div>
+            </div>
+            <div class="actions">
+                <a href="{% url 'control-panel-dashboard-page' %}">Control Panel</a>
+                <a href="{% url 'attendance-dashboard-page' %}">Attendance</a>
+                <a href="{% url 'face-camera-page' %}?backend=arcface">Live Camera</a>
+                <button class="theme-toggle" type="button" data-theme-toggle>
+                    <span data-theme-label>Kun rejimi</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="metrics">
+            <div class="metric">
+                <div class="label">Guruhlar</div>
+                <div class="value">{{ metrics.total_groups }}</div>
+                <div class="meta">{{ metrics.total_students }} ta o‘quvchi</div>
+            </div>
+            <div class="metric">
+                <div class="label">ArcFace Ready</div>
+                <div class="value">{{ metrics.arcface_ready_students }}</div>
+                <div class="meta">{{ metrics.students_missing_arcface }} ta hali yo‘q</div>
+            </div>
+            <div class="metric">
+                <div class="label">Legacy Embedding</div>
+                <div class="value">{{ metrics.legacy_embedding_students }}</div>
+                <div class="meta">Faqat audit uchun ko‘rsatildi</div>
+            </div>
+            <div class="metric">
+                <div class="label">Kameralar</div>
+                <div class="value">{{ metrics.total_cameras }}</div>
+                <div class="meta">{{ metrics.weekly_schedule_rows }} ta haftalik row</div>
+            </div>
+            <div class="metric">
+                <div class="label">AI Eventlar</div>
+                <div class="value">{{ metrics.ai_event_count }}</div>
+                <div class="meta">{{ report_date }} · {{ report_weekday }}</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Schedule Days</div>
+            <div class="section-subtitle">
+                Bazada qaysi kunlar schedule template sifatida borligi. Live attendance fallback
+                aynan shu qatlamdan foydalanadi.
+            </div>
+            <div class="pill-row">
+                {% for day in available_schedule_days %}
+                    <div class="pill">{{ day }}</div>
+                {% empty %}
+                    <div class="pill">Schedule yo‘q</div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Group Explorer</div>
+            <div class="section-subtitle">
+                Qaysi guruhda qaysi o‘quvchi borligi, haftalik darslari va bugungi darslar bo‘yicha
+                attendance holatini ko‘rish uchun guruh tanlang.
+            </div>
+            <div class="chip-row">
+                {% for row in group_filters %}
+                    <a
+                        class="group-chip {% if row.id == selected_group_id %}active{% endif %}"
+                        href="{% url 'overview-page' %}?group_id={{ row.id }}"
+                    >
+                        <span>{{ row.name }}</span>
+                        <small>{{ row.student_count }} ta</small>
+                    </a>
+                {% empty %}
+                    <span class="group-chip">Guruh topilmadi</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        {% if selected_group %}
+            <div class="section">
+                <div class="panel">
+                    <div class="panel-head">
+                        <h2 class="panel-title">{{ selected_group.name }}</h2>
+                        <div class="panel-meta">
+                            Report day: {{ report_date }} · Template day: {{ template_schedule_day|default:"topilmadi" }}
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="summary-grid">
+                            <div class="summary-card">
+                                <div class="eyebrow">Studentlar</div>
+                                <div class="value">{{ selected_group.student_count }}</div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="eyebrow">ArcFace Ready</div>
+                                <div class="value">{{ selected_group.arcface_ready_count }}</div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="eyebrow">Haftalik Dars</div>
+                                <div class="value">{{ selected_group.weekly_lesson_count }}</div>
+                            </div>
+                            <div class="summary-card">
+                                <div class="eyebrow">Legacy Audit</div>
+                                <div class="value">{{ selected_group.legacy_embedding_count }}</div>
+                            </div>
+                        </div>
+                        <div class="summary-note">
+                            <div>Bo‘lim: <strong>{{ selected_group.department_name|default:"-" }}</strong></div>
+                            <div>Tutor: <strong>{{ selected_group.tutor_name|default:"-" }}</strong></div>
+                            <div>Xonalar: <strong>{{ selected_group.auditorium_names|default:"-" }}</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section two-up">
+                <div class="panel">
+                    <div class="panel-head">
+                        <h2 class="panel-title">Student Roster</h2>
+                        <div class="panel-meta">ArcFace tayyorligi va rasm soni</div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>F.I.Sh</th>
+                                <th>PINFL</th>
+                                <th>ArcFace</th>
+                                <th>Legacy</th>
+                                <th>Rasm</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in selected_group_students %}
+                                <tr>
+                                    <td>{{ row.full_name }}</td>
+                                    <td>{{ row.pinfl|default:"-" }}</td>
+                                    <td>
+                                        {% if row.arcface_ready %}
+                                            <span class="ok">tayyor</span>
+                                        {% else %}
+                                            <span class="bad">yo‘q</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if row.legacy_ready %}
+                                            <span class="warn">bor</span>
+                                        {% else %}
+                                            <span class="muted">yo‘q</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ row.image_count }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="5">Bu guruh uchun student roster topilmadi.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-head">
+                        <h2 class="panel-title">Weekly Group Schedule</h2>
+                        <div class="panel-meta">Joriy haftakun template</div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Kun</th>
+                                <th>Dars</th>
+                                <th>Vaqt</th>
+                                <th>Xona</th>
+                                <th>Fan</th>
+                                <th>O‘qituvchi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in selected_group_schedule %}
+                                <tr>
+                                    <td>{{ row.lesson_day }}</td>
+                                    <td>{{ row.lesson_number }}</td>
+                                    <td>{{ row.lesson_time|default:"-" }}</td>
+                                    <td>{{ row.auditorium_name|default:"-" }}</td>
+                                    <td>{{ row.subject_name|default:"-" }}</td>
+                                    <td>{{ row.employee_name|default:"-" }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="6">Bu guruh uchun joriy haftakun schedule topilmadi.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="panel">
+                    <div class="panel-head">
+                        <h2 class="panel-title">Hourly Attendance Summary</h2>
+                        <div class="panel-meta">
+                            Har bir dars soati uchun attendance yozuvlari. `expected_count` guruh studentlari sonidan olinadi.
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Dars</th>
+                                <th>Vaqt</th>
+                                <th>Xona</th>
+                                <th>Fan</th>
+                                <th>O‘qituvchi</th>
+                                <th>Kelgan</th>
+                                <th>Qolgan</th>
+                                <th>Status</th>
+                                <th>Topilganlar</th>
+                                <th>Oxirgi Event</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in selected_group_attendance %}
+                                <tr>
+                                    <td>{{ row.lesson_number }}</td>
+                                    <td>{{ row.lesson_time|default:"-" }}</td>
+                                    <td>{{ row.auditorium_name|default:"-" }}</td>
+                                    <td>{{ row.subject_name|default:"-" }}</td>
+                                    <td>{{ row.employee_name|default:"-" }}</td>
+                                    <td>{{ row.present_count }} / {{ row.expected_count }}</td>
+                                    <td>{{ row.missing_count }}</td>
+                                    <td>
+                                        <span
+                                            class="status {% if row.status == "To'liq" %}complete{% elif row.status == "Jarayonda" or row.status == "Qisman" %}live{% elif row.status == "Kutilmoqda" %}pending{% else %}empty{% endif %}"
+                                        >
+                                            {{ row.status }}
+                                        </span>
+                                    </td>
+                                    <td>{{ row.matched_students }}</td>
+                                    <td>{{ row.last_event_at|default:"-" }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="10">Bu guruh uchun attendance summary hali yo‘q.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="panel">
+                    <div class="panel-head">
+                        <h2 class="panel-title">Recent Group Events</h2>
+                        <div class="panel-meta">Bugungi AI attendance eventlar</div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="event-grid">
+                            {% for row in selected_group_recent_events %}
+                                <div class="event-card">
+                                    <div class="event-card-top">
+                                        {% if row.image_base64 %}
+                                            <img
+                                                class="face-shot"
+                                                src="data:image/jpeg;base64,{{ row.image_base64 }}"
+                                                alt="{{ row.student_name }}"
+                                            >
+                                        {% else %}
+                                            <div class="face-shot"></div>
+                                        {% endif %}
+                                        <div>
+                                            <div class="event-name">{{ row.student_name|default:"Noma'lum" }}</div>
+                                            <div class="event-meta">{{ row.pinfl|default:"-" }}</div>
+                                            <div class="event-meta">
+                                                {{ row.lesson_number }}-dars · {{ row.lesson_time|default:"-" }}
+                                            </div>
+                                            <div class="event-meta">{{ row.auditorium_name|default:"-" }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="event-meta" style="margin-top: 12px;">
+                                        <div>Status: <strong>{{ row.status|default:"-" }}</strong></div>
+                                        <div>Similarity: <strong>{{ row.similarity_percent }}%</strong></div>
+                                        <div>Source: <strong>{{ row.source|default:"-" }}</strong></div>
+                                        <div>Vaqt: <strong>{{ row.timestamp|default:"-" }}</strong></div>
+                                    </div>
+                                </div>
+                            {% empty %}
+                                <div class="event-card">
+                                    <div class="event-name">Hozircha event yo‘q</div>
+                                    <div class="event-meta">
+                                        Bugungi kun uchun bu guruhda AI attendance event yozilmagan.
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="section">
+            <div class="section-title">All Groups Audit</div>
+            <div class="section-subtitle">
+                Barcha guruhlar bo‘yicha student soni, `arcface_embedding` coverage va qaysi
+                xonalarda o‘qishi umumiy kesimda ko‘rinadi.
+            </div>
+            <div class="panel">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Guruh</th>
+                            <th>O‘quvchi</th>
+                            <th>ArcFace Ready</th>
+                            <th>Legacy</th>
+                            <th>Haftalik Dars</th>
+                            <th>Xonalar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in group_rows %}
+                            <tr>
+                                <td class="link-row">
+                                    <a href="{% url 'overview-page' %}?group_id={{ row.id }}">{{ row.name }}</a>
+                                </td>
+                                <td>{{ row.student_count }}</td>
+                                <td>
+                                    {% if row.arcface_ready_count >= row.student_count and row.student_count %}
+                                        <span class="ok">{{ row.arcface_ready_count }}</span>
+                                    {% elif row.arcface_ready_count %}
+                                        <span class="warn">{{ row.arcface_ready_count }}</span>
+                                    {% else %}
+                                        <span class="bad">0</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ row.legacy_embedding_count }}</td>
+                                <td>{{ row.weekly_lesson_count }}</td>
+                                <td>{{ row.auditorium_names|default:"-" }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="6">Group ma'lumoti hozircha yo‘q.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Camera Mapping</div>
+            <div class="section-subtitle">
+                Kamera qaysi auditoriyaga ulangan va shu auditoriyada qaysi guruhlar dars qilishi
+                haftalik schedule asosida ko‘rsatildi.
+            </div>
+            <div class="panel">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kamera</th>
+                            <th>Auditoriya</th>
+                            <th>Guruhlar</th>
+                            <th>Haftalik Lesson Row</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in camera_rows %}
+                            <tr>
+                                <td>{{ row.camera_name }}</td>
+                                <td>{{ row.auditorium_name }}</td>
+                                <td>{{ row.group_names|default:"-" }}</td>
+                                <td>{{ row.weekly_lesson_count }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="4">Kamera mapping ma'lumoti yo‘q.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Current Weekday Schedule</div>
+            <div class="section-subtitle">
+                Bugungi haftakuniga mos template schedule. Live attendance yozuvchisi shu qatlamga
+                tayanadi, agar bugungi sana uchun to‘g‘ridan-to‘g‘ri row bo‘lmasa.
+            </div>
+            <div class="panel">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kun</th>
+                            <th>Dars</th>
+                            <th>Vaqt</th>
+                            <th>Guruh</th>
+                            <th>Xona</th>
+                            <th>Fan</th>
+                            <th>O‘qituvchi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in schedule_rows %}
+                            <tr>
+                                <td>{{ row.lesson_day }}</td>
+                                <td>{{ row.lesson_number }}</td>
+                                <td>{{ row.lesson_time }}</td>
+                                <td>{{ row.group_name }}</td>
+                                <td>{{ row.auditorium_name }}</td>
+                                <td>{{ row.subject_name|default:"-" }}</td>
+                                <td>{{ row.employee_name|default:"-" }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="7">Bugungi haftakuniga mos schedule topilmadi.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
