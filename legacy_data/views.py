@@ -1,4 +1,5 @@
 from django.contrib import messages
+from django.db import connection
 from django.http import HttpResponse, JsonResponse, StreamingHttpResponse
 from django.shortcuts import redirect, render
 from django.views.decorators.csrf import ensure_csrf_cookie
@@ -18,6 +19,32 @@ from legacy_data.services.live_face_recognition import (
     parse_recognition_backend,
     parse_stream_source,
 )
+from legacy_data.services.worker_preview_feed import mjpeg_worker_preview_frames
+
+
+def _disable_page_cache(response):
+    response["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    response["Pragma"] = "no-cache"
+    response["Expires"] = "0"
+    return response
+
+
+def health_check(request):
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT 1")
+            cursor.fetchone()
+    except Exception as exc:
+        return JsonResponse(
+            {
+                "status": "error",
+                "database": "unreachable",
+                "detail": str(exc),
+            },
+            status=503,
+        )
+
+    return JsonResponse({"status": "ok", "database": "ok"})
 
 
 @ensure_csrf_cookie
@@ -27,11 +54,24 @@ def face_camera_page(request):
         backend=request.GET.get("backend"),
         camera_id=request.GET.get("camera_id"),
     )
-    return render(
+    return _disable_page_cache(render(
         request,
         "legacy_data/face_camera.html",
         page_context.as_dict(),
+    ))
+
+
+@ensure_csrf_cookie
+def face_camera_monitor_page(request):
+    page_context = CameraPageManager.build_monitor_context(
+        backend=request.GET.get("backend"),
+        camera_id=request.GET.get("camera_id"),
     )
+    return _disable_page_cache(render(
+        request,
+        "legacy_data/face_camera_monitor.html",
+        page_context.as_dict(),
+    ))
 
 
 def face_camera_feed(request):
@@ -44,6 +84,14 @@ def face_camera_feed(request):
             backend=backend,
             camera_id=camera_id,
         ),
+        content_type="multipart/x-mixed-replace; boundary=frame",
+    )
+
+
+def face_camera_worker_feed(request):
+    camera_id = parse_camera_id(request.GET.get("camera_id"))
+    return StreamingHttpResponse(
+        streaming_content=mjpeg_worker_preview_frames(camera_id),
         content_type="multipart/x-mixed-replace; boundary=frame",
     )
 
@@ -74,11 +122,11 @@ def face_camera_browser_frame(request):
 
 
 def attendance_dashboard_page(request):
-    return render(
+    return _disable_page_cache(render(
         request,
         "legacy_data/attendance_dashboard.html",
         AttendanceDashboardManager.build_context(limit=100),
-    )
+    ))
 
 
 def overview_page(request):

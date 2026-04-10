@@ -379,8 +379,7 @@ class LatestFrameReader:
         )
 
         if not self._open_capture():
-            self._error = f"Stream ochilmadi: {source}"
-            return
+            self._error = f"Stream ochilmadi, qayta urinmoqda: {source}"
 
         self._thread = threading.Thread(target=self._read_loop, daemon=True)
         self._thread.start()

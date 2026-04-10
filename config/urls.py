@@ -9,12 +9,16 @@ from legacy_data.views import (
     control_panel_table_page,
     control_panel_update_page,
     face_camera_feed,
+    face_camera_monitor_page,
     face_camera_page,
+    face_camera_worker_feed,
+    health_check,
     overview_page,
 )
 
 urlpatterns = [
     path('', control_panel_dashboard_page, name='control-panel-dashboard-page'),
+    path('health/', health_check, name='health-check'),
     path(
         'panel/',
         control_panel_dashboard_page,
@@ -41,7 +45,9 @@ urlpatterns = [
         name='control-panel-update-page',
     ),
     path('camera/', face_camera_page, name='face-camera-page'),
+    path('camera/monitor/', face_camera_monitor_page, name='face-camera-monitor-page'),
     path('camera/feed/', face_camera_feed, name='face-camera-feed'),
+    path('camera/worker-feed/', face_camera_worker_feed, name='face-camera-worker-feed'),
     path('camera/browser-frame/', face_camera_browser_frame, name='face-camera-browser-frame'),
     path('overview/', overview_page, name='overview-page'),
     path('attendance/', attendance_dashboard_page, name='attendance-dashboard-page'),

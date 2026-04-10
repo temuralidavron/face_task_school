@@ -1,3 +1,27 @@
+x-app-volumes: &app-volumes
+  - ./media:/app/media
+  - "./10-sinflar (extract.me):/app/10-sinflar (extract.me):ro"
+  - "./11 sinf (extract.me):/app/11 sinf (extract.me):ro"
+  - ./.runtime_worker_previews:/app/.runtime_worker_previews
+  - ./.runtime_logs:/app/.runtime_logs
+
+x-app-base: &app-base
+  build:
+    context: .
+  restart: unless-stopped
+  env_file:
+    - .env
+  volumes: *app-volumes
+  depends_on:
+    db:
+      condition: service_healthy
+
+x-worker-base: &worker-base
+  <<: *app-base
+  command: ["worker"]
+  profiles: ["attendance"]
+  stop_grace_period: 20s
+
 services:
   db:
     image: postgres:16-alpine
@@ -17,24 +41,27 @@ services:
       interval: 10s
       timeout: 5s
       retries: 10
+      start_period: 15s
 
   web:
-    build:
-      context: .
-    restart: unless-stopped
-    env_file:
-      - .env
-    volumes:
-      - ./media:/app/media
-      - "./10-sinflar (extract.me):/app/10-sinflar (extract.me):ro"
-      - "./11 sinf (extract.me):/app/11 sinf (extract.me):ro"
-    depends_on:
-      db:
-        condition: service_healthy
+    <<: *app-base
+    command: ["web"]
     ports:
       - "127.0.0.1:8000:8000"
     expose:
       - "8000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/', timeout=5).read()",
+        ]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 45s
 
   caddy:
     image: caddy:2.8-alpine
@@ -42,7 +69,8 @@ services:
     env_file:
       - .env
     depends_on:
-      - web
+      web:
+        condition: service_healthy
     ports:
       - "80:80"
       - "443:443"
@@ -50,6 +78,72 @@ services:
       - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
       - caddy_config:/config
+
+  worker_cam1:
+    <<: *worker-base
+    environment:
+      ATTENDANCE_CAMERA_ID: "1"
+      ATTENDANCE_SOURCE: "https://edu-api.devel.uz/cam1/video1_stream.m3u8"
+
+  worker_cam2:
+    <<: *worker-base
+    environment:
+      ATTENDANCE_CAMERA_ID: "2"
+      ATTENDANCE_SOURCE: "https://edu-api.devel.uz/cam2/video1_stream.m3u8"
+
+  worker_cam3:
+    <<: *worker-base
+    environment:
+      ATTENDANCE_CAMERA_ID: "3"
+      ATTENDANCE_SOURCE: "https://edu-api.devel.uz/cam3/video1_stream.m3u8"
+
+  worker_cam4:
+    <<: *worker-base
+    environment:
+      ATTENDANCE_CAMERA_ID: "4"
+      ATTENDANCE_SOURCE: "https://edu-api.devel.uz/cam4/video1_stream.m3u8"
+
+  worker_cam5:
+    <<: *worker-base
+    environment:
+      ATTENDANCE_CAMERA_ID: "5"
+      ATTENDANCE_SOURCE: "https://edu-api.devel.uz/cam5/video1_stream.m3u8"
+
+  worker_cam6:
+    <<: *worker-base
+    environment:
+      ATTENDANCE_CAMERA_ID: "6"
+      ATTENDANCE_SOURCE: "https://edu-api.devel.uz/cam6/video1_stream.m3u8"
+
+  worker_cam7:
+    <<: *worker-base
+    environment:
+      ATTENDANCE_CAMERA_ID: "7"
+      ATTENDANCE_SOURCE: "https://edu-api.devel.uz/cam7/video1_stream.m3u8"
+
+  worker_cam8:
+    <<: *worker-base
+    environment:
+      ATTENDANCE_CAMERA_ID: "8"
+      ATTENDANCE_SOURCE: "https://edu-api.devel.uz/cam8/video1_stream.m3u8"
+
+  worker_cam9:
+    <<: *worker-base
+    environment:
+      ATTENDANCE_CAMERA_ID: "9"
+      ATTENDANCE_SOURCE: "https://edu-api.devel.uz/cam9/video1_stream.m3u8"
+
+  worker_cam10:
+    <<: *worker-base
+    environment:
+      ATTENDANCE_CAMERA_ID: "10"
+      ATTENDANCE_SOURCE: "https://edu-api.devel.uz/cam10/video1_stream.m3u8"
+
+  worker_cam11:
+    <<: *worker-base
+    environment:
+      ATTENDANCE_CAMERA_ID: "11"
+      ATTENDANCE_SOURCE: "https://edu-api.devel.uz/cam11/video1_stream.m3u8"
 
 volumes:
   postgres_data:

@@ -11,7 +11,14 @@ from django.test import SimpleTestCase, TestCase, override_settings
 from legacy_data.managers.attendance_dashboard_manager import (
     AttendanceDashboardManager,
 )
-from legacy_data.models import FaceData
+from legacy_data.models import (
+    Auditorium,
+    AuditoriumCamera,
+    Camera,
+    FaceData,
+    HemisStatus,
+    RtspUrlFormat,
+)
 from legacy_data.services.arcface_face_embeddings import ArcFaceEmbeddingExtractor
 from legacy_data.services.control_panel_form_service import ControlPanelFormService
 from legacy_data.services.face_data_arcface_sync import FaceDataArcFaceSyncService
@@ -219,6 +226,38 @@ class BrowserCameraFrameViewTests(TestCase):
         self.assertEqual(response["Content-Type"], "image/jpeg")
         self.assertEqual(response.content, b"annotated-frame")
         mocked_annotate.assert_called_once()
+
+
+class CameraMonitorPageTests(TestCase):
+    def test_monitor_page_renders_without_cameras(self):
+        response = self.client.get("/camera/monitor/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Camera Monitor")
+
+    def test_monitor_page_renders_camera_cards_and_detail_link(self):
+        camera = Camera.objects.create(
+            name="55-Xona",
+            ip_address="10.144.0.55",
+            username="admin",
+            password="secret",
+            rtsp_url_format=RtspUrlFormat.FORMAT_2,
+        )
+        auditorium = Auditorium.objects.create(
+            name="55-xona",
+            hemis_status=HemisStatus.ACTIVE,
+        )
+        AuditoriumCamera.objects.create(
+            auditorium=auditorium,
+            camera=camera,
+        )
+
+        response = self.client.get("/camera/monitor/?backend=arcface&camera_id=1")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "55-Xona")
+        self.assertContains(response, "Full Detail")
+        self.assertContains(response, "cam1")
 
 
 class ArcFaceEmbeddingExtractorTests(SimpleTestCase):

@@ -34,15 +34,11 @@ class AttendanceDashboardEvent:
     image_base64: str
     full_name: str
     pinfl: str
-    group: str
-    subject: str
-    auditorium: str
+    room: str
     lesson_number: str
-    lesson_time: str
-    similarity_percent: float
+    lesson_start_time: str
+    lesson_end_time: str
     status: str
-    source: str
-    needs_review: bool
     timestamp: str
 
 
@@ -332,30 +328,14 @@ class AttendanceDashboardManager:
                     image_base64=event.image_base64 or "",
                     full_name=event.student.full_name if event.student else "",
                     pinfl=event.student.student_id_number if event.student else "",
-                    group=(
-                        event.schedule.group.name
-                        if event.schedule and event.schedule.group
-                        else (
-                            event.student.group.name
-                            if event.student and event.student.group
-                            else ""
-                        )
-                    ),
-                    subject=(
-                        event.schedule.subject.name
-                        if event.schedule and event.schedule.subject and event.schedule.subject.name
-                        else "Fan kiritilmagan"
-                    ),
-                    auditorium=AttendanceDashboardManager._resolve_auditorium_label(
+                    room=AttendanceDashboardManager._resolve_auditorium_label(
                         event,
                         camera_auditorium_map,
                     ),
                     lesson_number=str(lesson_pair.get("lesson_number", "") or ""),
-                    lesson_time=AttendanceDashboardManager._format_lesson_time(lesson_pair),
-                    similarity_percent=round((event.similarity or 0.0) * 100, 1),
+                    lesson_start_time=str(lesson_pair.get("start_time", "") or ""),
+                    lesson_end_time=str(lesson_pair.get("end_time", "") or ""),
                     status=event.status or "",
-                    source=event.source or "",
-                    needs_review=bool(event.needs_review),
                     timestamp=AttendanceDashboardManager._format_timestamp(event.timestamp),
                 )
             )
@@ -412,7 +392,8 @@ class AttendanceDashboardManager:
             mapped_name = camera_auditorium_map.get(int(event.camera_id), "")
             if mapped_name:
                 return mapped_name
-            return "Aniqlanmagan"
+        if event.schedule and event.schedule.auditorium and event.schedule.auditorium.name:
+            return event.schedule.auditorium.name
         return "Aniqlanmagan"
 
     @staticmethod
