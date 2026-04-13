@@ -1,4 +1,5 @@
 from pathlib import Path
+from datetime import UTC, date, datetime
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -11,6 +12,7 @@ from django.test import SimpleTestCase, TestCase, override_settings
 from legacy_data.managers.attendance_dashboard_manager import (
     AttendanceDashboardManager,
 )
+from legacy_data.managers.system_overview_manager import SystemOverviewManager
 from legacy_data.models import (
     Auditorium,
     AuditoriumCamera,
@@ -27,6 +29,7 @@ from legacy_data.services.live_face_recognition import (
     parse_camera_id,
     parse_recognition_backend,
 )
+from legacy_data.services.minio_snapshot_storage import MinioSnapshotStorage
 
 
 class LiveAttendanceWriterWindowTests(SimpleTestCase):
@@ -170,6 +173,71 @@ class AttendanceDashboardEventTests(SimpleTestCase):
 
         self.assertEqual(label, "Aniqlanmagan")
 
+    def test_resolve_report_day_timestamp_uses_selected_iso_date(self):
+        resolved = AttendanceDashboardManager._resolve_report_day_timestamp("2026-04-12")
+
+        self.assertEqual(resolved, 1775952000)
+
+    def test_parse_date_value_returns_none_for_invalid_input(self):
+        self.assertIsNone(AttendanceDashboardManager._parse_date_value("not-a-date"))
+
+    def test_format_date_value_returns_iso_string(self):
+        self.assertEqual(
+            AttendanceDashboardManager._format_date_value(date(2026, 4, 13)),
+            "2026-04-13",
+        )
+
+    def test_format_timestamp_uses_asia_tashkent_time(self):
+        timestamp = int(datetime(2026, 4, 13, 5, 7, 9, tzinfo=UTC).timestamp())
+
+        self.assertEqual(
+            AttendanceDashboardManager._format_timestamp(timestamp),
+            "2026-04-13 10:07:09",
+        )
+
+    def test_format_lesson_day_label_uses_local_weekday(self):
+        timestamp = int(datetime(2026, 4, 13, 0, 0, 0, tzinfo=UTC).timestamp())
+
+        self.assertEqual(
+            AttendanceDashboardManager._format_lesson_day_label(timestamp),
+            "2026-04-13 · Dushanba",
+        )
+
+
+class SystemOverviewFormattingTests(SimpleTestCase):
+    def test_format_timestamp_uses_asia_tashkent_time(self):
+        timestamp = int(datetime(2026, 4, 13, 5, 7, 9, tzinfo=UTC).timestamp())
+
+        self.assertEqual(
+            SystemOverviewManager._format_timestamp(timestamp),
+            "2026-04-13 10:07:09",
+        )
+
+
+class MinioSnapshotStorageTests(SimpleTestCase):
+    @override_settings(
+        FACE_ATTENDANCE_MINIO_ENABLED=True,
+        MINIO_ENDPOINT="minio.local:9000",
+        MINIO_ACCESS_KEY="minio",
+        MINIO_SECRET_KEY="secret",
+        MINIO_BUCKET="attendance-snapshots",
+        MINIO_SNAPSHOT_PREFIX="attendance",
+    )
+    def test_build_object_name_is_compact_and_descriptive(self):
+        storage = MinioSnapshotStorage()
+
+        object_name = storage._build_object_name(
+            student_id=93,
+            camera_id=2,
+            schedule_id=12,
+            lesson_date_ts=1776038400,
+            captured_at=datetime(2026, 4, 13, 10, 5, 8),
+        )
+
+        self.assertTrue(object_name.startswith("attendance/20260413/c2/s93/"))
+        self.assertIn("sch12_100508_", object_name)
+        self.assertTrue(object_name.endswith(".jpg"))
+
 
 class FaceDataControlPanelFormTests(TestCase):
     def test_face_data_form_accepts_uploaded_file_and_saves_relative_media_path(self):
@@ -256,7 +324,7 @@ class CameraMonitorPageTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "55-Xona")
-        self.assertContains(response, "Full Detail")
+        self.assertContains(response, "Detail ko‘rish")
         self.assertContains(response, "cam1")
 
 
@@ -319,7 +387,17 @@ class DashboardPagesRenderTests(TestCase):
         response = self.client.get("/attendance/")
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Har Bir Dars Paneli")
+        self.assertContains(response, "Attendance Dashboard")
+        self.assertContains(response, "Bugungi Sana")
+        self.assertContains(response, "Davomat Jadvali")
+
+    def test_attendance_dashboard_accepts_day_filter(self):
+        response = self.client.get("/attendance/?day=2026-04-12")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "value=\"2026-04-12\"")
+        self.assertContains(response, "Kecha")
+        self.assertContains(response, "Bugun")
 
     def test_control_panel_dashboard_renders_schedule_calendar(self):
         response = self.client.get("/panel/")

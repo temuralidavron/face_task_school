@@ -5,7 +5,8 @@ Stack:
 
 - `db`: PostgreSQL
 - `web`: Django + Gunicorn
-- `caddy`: reverse proxy + HTTPS
+- `nginx`: reverse proxy
+- `certbot`: Let's Encrypt HTTPS sertifikatlari
 - `worker_camN`: har kamera uchun alohida attendance worker
 
 Bu deploy sxemasi `backup.sql` restore, `ArcFace` tayyorlash, kameralar workerlari va domen orqali tashqi ochishni bir joyda qoplaydi.
@@ -145,7 +146,7 @@ Bu bosqich quyilarni tekshiradi:
 
 ## 6. Core servislarni ko'tarish
 
-`db + web + caddy` ni yoqing:
+`db + web + nginx` ni yoqing:
 
 ```bash
 ./scripts/prod_up.sh
@@ -154,7 +155,7 @@ Bu bosqich quyilarni tekshiradi:
 Manual variant:
 
 ```bash
-docker compose up -d --build db web caddy
+docker compose up -d --build --remove-orphans db web nginx
 ```
 
 Tekshiruv:
@@ -168,7 +169,28 @@ Kutilyotgan holat:
 
 1. `db` healthy
 2. `web` healthy
-3. `caddy` running
+3. `nginx` running
+
+## 6.1. HTTPS sertifikat olish
+
+DNS `school.new-project.uz -> 95.46.96.149` ko'rsatib bo'lingach sertifikat oling:
+
+```bash
+./scripts/prod_issue_cert.sh
+```
+
+Manual variant:
+
+```bash
+docker compose run --rm certbot certonly --webroot -w /var/www/certbot -d "$APP_DOMAIN" --email "$ACME_EMAIL" --agree-tos --no-eff-email
+docker compose restart nginx
+```
+
+Keyin tekshiring:
+
+```bash
+curl -I https://school.new-project.uz/health/
+```
 
 ## 7. `backup.sql` restore qilish
 
@@ -262,7 +284,7 @@ Loglar:
 
 ```bash
 docker compose logs -f web
-docker compose logs -f caddy
+docker compose logs -f nginx
 docker compose logs -f worker_cam8
 ```
 
@@ -290,7 +312,8 @@ Kutilyotgan natija:
 2. `80` va `443` port ochiqmi
 3. `APP_DOMAIN` to'g'rimi
 4. `ACME_EMAIL` to'g'rimi
-5. `docker compose logs -f caddy`
+5. `docker compose logs -f nginx`
+6. `./scripts/prod_issue_cert.sh` muvaffaqiyatli o'tganmi
 
 ## 12. Attendance yozilmasa tekshiruv
 
@@ -317,6 +340,7 @@ Yangi kod kelganda:
 cd /srv/task_face
 git pull
 ./scripts/prod_up.sh
+./scripts/prod_issue_cert.sh
 ./scripts/prod_stop_workers.sh
 ./scripts/prod_start_workers.sh
 ```
@@ -349,6 +373,7 @@ nano .env
 chmod +x scripts/prod_*.sh
 ./scripts/prod_preflight.sh
 ./scripts/prod_up.sh
+./scripts/prod_issue_cert.sh
 ./scripts/prod_import_backup.sh backup.sql --truncate
 ./scripts/prod_prepare_arcface.sh sync-missing
 ./scripts/prod_prepare_arcface.sh audit

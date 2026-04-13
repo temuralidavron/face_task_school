@@ -1,5 +1,4 @@
 from dataclasses import dataclass
-from datetime import UTC, datetime
 from urllib.parse import urlencode
 
 from django.conf import settings
@@ -11,6 +10,7 @@ from legacy_data.services.live_face_recognition import (
     parse_recognition_backend,
     resolve_backend_info,
 )
+from legacy_data.timezone_utils import format_local_timestamp
 
 
 @dataclass(frozen=True)
@@ -280,12 +280,7 @@ class CameraPageManager:
         )
         payload: list[dict[str, object]] = []
         for row in rows:
-            local_time = ""
-            if row.timestamp:
-                local_time = datetime.fromtimestamp(
-                    int(row.timestamp),
-                    UTC,
-                ).astimezone().strftime("%H:%M:%S")
+            local_time = format_local_timestamp(row.timestamp, "%H:%M:%S")
             lesson_pair = row.schedule.lesson_pair if row.schedule else {}
             camera_room = camera_name_by_id.get(int(row.camera_id or 0), "")
             schedule_room = (

@@ -78,6 +78,107 @@
             gap: 12px;
             margin-bottom: 18px;
         }
+        .date-hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            background: linear-gradient(135deg, var(--panel), var(--panel-soft));
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px 20px;
+            margin-bottom: 18px;
+        }
+        .date-hero .eyebrow {
+            color: var(--muted);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 8px;
+        }
+        .date-hero .date-value {
+            font-size: 30px;
+            font-weight: 800;
+            margin: 0 0 6px;
+        }
+        .date-hero .date-help {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.55;
+        }
+        .date-chip {
+            min-width: 220px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 14px 16px;
+        }
+        .date-chip .chip-label {
+            color: var(--muted);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+        .date-chip .chip-value {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .date-chip .chip-subvalue {
+            color: var(--muted);
+            font-size: 13px;
+        }
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+        .filter-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 42px;
+            padding: 0 14px;
+            border-radius: 999px;
+            text-decoration: none;
+            color: var(--text);
+            background: var(--panel);
+            border: 1px solid var(--border);
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .filter-pill.active {
+            background: var(--panel-soft);
+        }
+        .date-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+        .date-input {
+            min-height: 42px;
+            padding: 0 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--panel);
+            color: var(--text);
+            font-size: 14px;
+        }
+        .date-submit {
+            min-height: 42px;
+            padding: 0 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--panel-soft);
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
         .summary-card {
             background: var(--panel);
             border: 1px solid var(--border);
@@ -104,6 +205,28 @@
         .panel h2 {
             margin: 0 0 8px;
             font-size: 22px;
+        }
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+        .panel-header p {
+            margin: 0;
+        }
+        .panel-date-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--panel-soft);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 10px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
         }
         .panel p {
             margin: 0 0 14px;
@@ -181,6 +304,13 @@
             .topbar {
                 flex-direction: column;
             }
+            .date-hero,
+            .panel-header {
+                flex-direction: column;
+            }
+            .date-chip {
+                width: 100%;
+            }
             .summary-grid {
                 grid-template-columns: 1fr;
             }
@@ -216,9 +346,36 @@
             </div>
         </div>
 
+        <div class="date-hero">
+            <div>
+                <div class="eyebrow">{{ report_scope_label }}</div>
+                <div class="date-value">{{ report_day_label }}</div>
+                <p class="date-help">Quyidagi jadvalda aynan shu kun ichida yozilgan davomatlar chiqadi. Sahifa har 10 soniyada yangilanadi.</p>
+            </div>
+            <div class="date-chip">
+                <div class="chip-label">Jadval Holati</div>
+                <div class="chip-value">{{ daily_row_count }} ta yozuv</div>
+                <div class="chip-subvalue">Oxirgi yangilanish: {{ current_time_label }}</div>
+            </div>
+        </div>
+
+        <div class="filter-bar">
+            <a class="filter-pill {% if is_today_selected %}active{% endif %}" href="{% url 'attendance-dashboard-page' %}?day={{ today_day_value }}">Bugun</a>
+            <a class="filter-pill {% if is_yesterday_selected %}active{% endif %}" href="{% url 'attendance-dashboard-page' %}?day={{ yesterday_day_value }}">Kecha</a>
+            <form class="date-form" method="get" action="{% url 'attendance-dashboard-page' %}">
+                <input class="date-input" type="date" name="day" value="{{ selected_day_value }}">
+                <button class="date-submit" type="submit">Sanani Ko'rsat</button>
+            </form>
+        </div>
+
         <div class="panel">
-            <h2>Bugungi Davomatlar</h2>
-            <p>Hisobot kuni: <strong>{{ report_day_label }}</strong></p>
+            <div class="panel-header">
+                <div>
+                    <h2>{{ report_day_short_label }} Davomat Jadvali</h2>
+                    <p>{{ report_scope_label }} bo‘yicha davomat qilingan o‘quvchilar ro‘yxati shu yerda ko‘rinadi.</p>
+                </div>
+                <div class="panel-date-badge">Sana: {{ report_day_label }}</div>
+            </div>
             {% if daily_rows %}
                 <div class="table-wrap">
                     <table>

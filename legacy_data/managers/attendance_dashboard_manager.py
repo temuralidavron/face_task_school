@@ -1,11 +1,17 @@
 from collections import Counter, defaultdict
 from dataclasses import dataclass
-from datetime import UTC, datetime, time as datetime_time
+from datetime import UTC, date, datetime, time as datetime_time, timedelta
 
 from django.conf import settings
 from django.db.models import Q
 
 from legacy_data.models import AiAttendanceFinal, AuditoriumCamera, Schedule, Student
+from legacy_data.timezone_utils import (
+    format_local_timestamp,
+    now_in_app_timezone,
+    timestamp_to_local_datetime,
+    today_in_app_timezone,
+)
 
 
 @dataclass(frozen=True)
@@ -79,9 +85,13 @@ class AttendanceDashboardLessonSection:
 
 class AttendanceDashboardManager:
     @staticmethod
-    def build_context(limit: int = 200) -> dict[str, object]:
-        report_day_ts = AttendanceDashboardManager._current_day_timestamp()
-        template_day_ts = AttendanceDashboardManager._resolve_current_weekday_template_day()
+    def build_context(limit: int = 200, selected_day: str = "") -> dict[str, object]:
+        report_day_ts = AttendanceDashboardManager._resolve_report_day_timestamp(
+            selected_day
+        )
+        template_day_ts = AttendanceDashboardManager._resolve_current_weekday_template_day(
+            timestamp_to_local_datetime(report_day_ts).weekday()
+        )
         camera_auditorium_map = AttendanceDashboardManager._camera_auditorium_name_map()
         daily_queryset = (
             AttendanceDashboardManager._daily_ai_attendance_queryset(report_day_ts)
@@ -104,10 +114,18 @@ class AttendanceDashboardManager:
             daily_queryset=daily_queryset,
             lesson_count=len(lesson_cards),
         )
+        daily_rows = AttendanceDashboardManager._build_daily_rows(
+            daily_queryset=daily_queryset,
+            limit=limit,
+            camera_auditorium_map=camera_auditorium_map,
+        )
 
         return {
             **summary.as_dict(),
             "report_day_label": AttendanceDashboardManager._format_lesson_day_label(
+                report_day_ts
+            ),
+            "report_day_short_label": AttendanceDashboardManager._format_short_day_label(
                 report_day_ts
             ),
             "template_day_label": (
@@ -115,20 +133,36 @@ class AttendanceDashboardManager:
                 if template_day_ts is not None
                 else ""
             ),
+            "selected_day_value": AttendanceDashboardManager._format_short_day_label(
+                report_day_ts
+            ),
+            "today_day_value": AttendanceDashboardManager._format_date_value(
+                AttendanceDashboardManager._local_today()
+            ),
+            "yesterday_day_value": AttendanceDashboardManager._format_date_value(
+                AttendanceDashboardManager._local_today() - timedelta(days=1)
+            ),
+            "is_today_selected": (
+                report_day_ts == AttendanceDashboardManager._current_day_timestamp()
+            ),
+            "is_yesterday_selected": (
+                report_day_ts
+                == AttendanceDashboardManager._day_timestamp_from_date(
+                    AttendanceDashboardManager._local_today() - timedelta(days=1)
+                )
+            ),
+            "report_scope_label": AttendanceDashboardManager._resolve_report_scope_label(
+                report_day_ts
+            ),
+            "current_time_label": now_in_app_timezone().strftime("%H:%M:%S"),
+            "daily_row_count": len(daily_rows),
             "lesson_sections": [
                 section.__dict__
                 for section in AttendanceDashboardManager._group_lesson_cards(
                     lesson_cards
                 )
             ],
-            "daily_rows": [
-                row.__dict__
-                for row in AttendanceDashboardManager._build_daily_rows(
-                    daily_queryset=daily_queryset,
-                    limit=limit,
-                    camera_auditorium_map=camera_auditorium_map,
-                )
-            ],
+            "daily_rows": [row.__dict__ for row in daily_rows],
         }
 
     @staticmethod
@@ -361,7 +395,7 @@ class AttendanceDashboardManager:
         }
 
     @staticmethod
-    def _resolve_current_weekday_template_day() -> int | None:
+    def _resolve_current_weekday_template_day(weekday: int) -> int | None:
         lesson_dates = sorted(
             set(
                 Schedule.objects.exclude(lesson_date__isnull=True).values_list(
@@ -373,11 +407,10 @@ class AttendanceDashboardManager:
         if not lesson_dates:
             return None
 
-        current_weekday = datetime.now().weekday()
         matching_dates = [
             int(lesson_date)
             for lesson_date in lesson_dates
-            if datetime.fromtimestamp(int(lesson_date), UTC).weekday() == current_weekday
+            if timestamp_to_local_datetime(int(lesson_date)).weekday() == weekday
         ]
         if not matching_dates:
             return None
@@ -465,19 +498,74 @@ class AttendanceDashboardManager:
 
     @staticmethod
     def _format_lesson_day_label(lesson_date_ts: int) -> str:
-        return datetime.fromtimestamp(lesson_date_ts, UTC).strftime("%Y-%m-%d · %A")
+        day = timestamp_to_local_datetime(lesson_date_ts)
+        weekday_labels = {
+            0: "Dushanba",
+            1: "Seshanba",
+            2: "Chorshanba",
+            3: "Payshanba",
+            4: "Juma",
+            5: "Shanba",
+            6: "Yakshanba",
+        }
+        return f"{day.strftime('%Y-%m-%d')} · {weekday_labels.get(day.weekday(), '')}"
+
+    @staticmethod
+    def _format_short_day_label(lesson_date_ts: int) -> str:
+        return timestamp_to_local_datetime(lesson_date_ts).strftime("%Y-%m-%d")
+
+    @staticmethod
+    def _resolve_report_day_timestamp(selected_day: str) -> int:
+        parsed_day = AttendanceDashboardManager._parse_date_value(selected_day)
+        if parsed_day is None:
+            return AttendanceDashboardManager._current_day_timestamp()
+        return AttendanceDashboardManager._day_timestamp_from_date(parsed_day)
+
+    @staticmethod
+    def _parse_date_value(raw_value: str | None) -> date | None:
+        if raw_value is None:
+            return None
+        raw_value = raw_value.strip()
+        if not raw_value:
+            return None
+        try:
+            return date.fromisoformat(raw_value)
+        except ValueError:
+            return None
+
+    @staticmethod
+    def _format_date_value(day: date) -> str:
+        return day.isoformat()
+
+    @staticmethod
+    def _resolve_report_scope_label(report_day_ts: int) -> str:
+        if report_day_ts == AttendanceDashboardManager._current_day_timestamp():
+            return "Bugungi Sana"
+        if report_day_ts == AttendanceDashboardManager._day_timestamp_from_date(
+            AttendanceDashboardManager._local_today() - timedelta(days=1)
+        ):
+            return "Kechagi Sana"
+        return "Tanlangan Sana"
 
     @staticmethod
     def _format_timestamp(timestamp: int | None) -> str:
-        if not timestamp:
-            return ""
-        return datetime.fromtimestamp(timestamp, UTC).strftime("%Y-%m-%d %H:%M:%S")
+        return format_local_timestamp(timestamp)
 
     @staticmethod
     def _current_day_timestamp() -> int:
+        return AttendanceDashboardManager._day_timestamp_from_date(
+            AttendanceDashboardManager._local_today()
+        )
+
+    @staticmethod
+    def _local_today() -> date:
+        return today_in_app_timezone()
+
+    @staticmethod
+    def _day_timestamp_from_date(day: date) -> int:
         return int(
             datetime.combine(
-                datetime.now().date(),
+                day,
                 datetime_time.min,
                 tzinfo=UTC,
             ).timestamp()
@@ -485,7 +573,7 @@ class AttendanceDashboardManager:
 
     @staticmethod
     def _current_minutes() -> int:
-        now_local = datetime.now()
+        now_local = now_in_app_timezone()
         return now_local.hour * 60 + now_local.minute
 
     @staticmethod

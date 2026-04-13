@@ -14,6 +14,12 @@ from legacy_data.models import (
     Student,
     StudentGroup,
 )
+from legacy_data.timezone_utils import (
+    format_local_timestamp,
+    now_in_app_timezone,
+    timestamp_to_local_datetime,
+    today_in_app_timezone,
+)
 
 
 @dataclass(frozen=True)
@@ -209,12 +215,8 @@ class SystemOverviewManager:
                 SystemOverviewManager._format_lesson_day_label(int(lesson_date))
                 for lesson_date in available_schedule_days
             ],
-            "report_date": datetime.fromtimestamp(current_day_ts, UTC).strftime(
-                "%Y-%m-%d"
-            ),
-            "report_weekday": datetime.fromtimestamp(current_day_ts, UTC).strftime(
-                "%A"
-            ),
+            "report_date": timestamp_to_local_datetime(current_day_ts).strftime("%Y-%m-%d"),
+            "report_weekday": timestamp_to_local_datetime(current_day_ts).strftime("%A"),
             "template_schedule_day": (
                 SystemOverviewManager._format_lesson_day_label(
                     current_weekday_template_day
@@ -334,9 +336,7 @@ class SystemOverviewManager:
             lesson_pair = schedule.lesson_pair or {}
             rows.append(
                 ScheduleOverviewRow(
-                    lesson_day=datetime.fromtimestamp(template_day, UTC).strftime(
-                        "%A"
-                    ),
+                    lesson_day=timestamp_to_local_datetime(template_day).strftime("%A"),
                     lesson_number=str(lesson_pair.get("lesson_number", "") or ""),
                     lesson_time=SystemOverviewManager._format_lesson_time(lesson_pair),
                     group_name=schedule.group.name if schedule.group else "",
@@ -460,9 +460,7 @@ class SystemOverviewManager:
             lesson_pair = schedule.lesson_pair or {}
             rows.append(
                 GroupLessonRow(
-                    lesson_day=datetime.fromtimestamp(template_day, UTC).strftime(
-                        "%A"
-                    ),
+                    lesson_day=timestamp_to_local_datetime(template_day).strftime("%A"),
                     lesson_number=str(lesson_pair.get("lesson_number", "") or ""),
                     lesson_time=SystemOverviewManager._format_lesson_time(lesson_pair),
                     auditorium_name=schedule.auditorium.name if schedule.auditorium else "",
@@ -625,11 +623,11 @@ class SystemOverviewManager:
         if not lesson_dates:
             return None
 
-        current_weekday = datetime.now().weekday()
+        current_weekday = now_in_app_timezone().weekday()
         matching_dates = [
             int(lesson_date)
             for lesson_date in lesson_dates
-            if datetime.fromtimestamp(int(lesson_date), UTC).weekday() == current_weekday
+            if timestamp_to_local_datetime(int(lesson_date)).weekday() == current_weekday
         ]
         if not matching_dates:
             return None
@@ -724,19 +722,17 @@ class SystemOverviewManager:
 
     @staticmethod
     def _format_lesson_day_label(lesson_date_ts: int) -> str:
-        return datetime.fromtimestamp(lesson_date_ts, UTC).strftime("%Y-%m-%d · %A")
+        return timestamp_to_local_datetime(lesson_date_ts).strftime("%Y-%m-%d · %A")
 
     @staticmethod
     def _format_timestamp(timestamp: int | None) -> str:
-        if not timestamp:
-            return ""
-        return datetime.fromtimestamp(timestamp, UTC).strftime("%Y-%m-%d %H:%M:%S")
+        return format_local_timestamp(timestamp)
 
     @staticmethod
     def _current_day_timestamp() -> int:
         return int(
             datetime.combine(
-                datetime.now().date(),
+                today_in_app_timezone(),
                 datetime_time.min,
                 tzinfo=UTC,
             ).timestamp()
@@ -744,7 +740,7 @@ class SystemOverviewManager:
 
     @staticmethod
     def _current_minutes() -> int:
-        now_local = datetime.now()
+        now_local = now_in_app_timezone()
         return now_local.hour * 60 + now_local.minute
 
     @staticmethod

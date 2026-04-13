@@ -125,7 +125,10 @@ def attendance_dashboard_page(request):
     return _disable_page_cache(render(
         request,
         "legacy_data/attendance_dashboard.html",
-        AttendanceDashboardManager.build_context(limit=100),
+        AttendanceDashboardManager.build_context(
+            limit=100,
+            selected_day=request.GET.get("day", ""),
+        ),
     ))
 
 

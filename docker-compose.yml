@@ -63,8 +63,8 @@ services:
       retries: 10
       start_period: 45s
 
-  caddy:
-    image: caddy:2.8-alpine
+  nginx:
+    image: nginx:1.27-alpine
     restart: unless-stopped
     env_file:
       - .env
@@ -75,9 +75,29 @@ services:
       - "80:80"
       - "443:443"
     volumes:
-      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data
-      - caddy_config:/config
+      - ./deploy/nginx/entrypoint.sh:/opt/deploy/nginx/entrypoint.sh:ro
+      - ./deploy/nginx/http.conf.template:/etc/nginx/templates/http.conf.template:ro
+      - ./deploy/nginx/https.conf.template:/etc/nginx/templates/https.conf.template:ro
+      - certbot_webroot:/var/www/certbot
+      - letsencrypt:/etc/letsencrypt
+    command: ["/bin/sh", "/opt/deploy/nginx/entrypoint.sh"]
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "wget -q -O - http://127.0.0.1/health/ >/dev/null 2>&1 || exit 1",
+        ]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 20s
+
+  certbot:
+    image: certbot/certbot:latest
+    profiles: ["tls"]
+    volumes:
+      - certbot_webroot:/var/www/certbot
+      - letsencrypt:/etc/letsencrypt
 
   worker_cam1:
     <<: *worker-base
@@ -147,5 +167,5 @@ services:
 
 volumes:
   postgres_data:
-  caddy_data:
-  caddy_config:
+  letsencrypt:
+  certbot_webroot:

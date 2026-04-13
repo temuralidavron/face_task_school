@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from datetime import UTC, date, datetime
+from datetime import date, datetime
 import json
 
 from django.core.paginator import Paginator
@@ -38,6 +38,11 @@ from legacy_data.models import (
     UserRoleScope,
 )
 from legacy_data.services.control_panel_form_service import ControlPanelFormService
+from legacy_data.timezone_utils import (
+    normalize_datetime_for_app_timezone,
+    now_in_app_timezone,
+    timestamp_to_local_datetime,
+)
 
 
 @dataclass(frozen=True)
@@ -678,11 +683,11 @@ class ControlPanelManager:
             if candidate in schedule_day_values:
                 return candidate
 
-        current_weekday = datetime.now().weekday()
+        current_weekday = now_in_app_timezone().weekday()
         matching_days = [
             lesson_date
             for lesson_date in schedule_day_values
-            if datetime.fromtimestamp(lesson_date, UTC).weekday() == current_weekday
+            if timestamp_to_local_datetime(lesson_date).weekday() == current_weekday
         ]
         if matching_days:
             return max(matching_days)
@@ -745,7 +750,7 @@ class ControlPanelManager:
 
     @staticmethod
     def _format_schedule_day_label(lesson_date: int) -> str:
-        return datetime.fromtimestamp(lesson_date, UTC).strftime("%Y-%m-%d · %A")
+        return timestamp_to_local_datetime(lesson_date).strftime("%Y-%m-%d · %A")
 
     @staticmethod
     def _format_lesson_time(lesson_pair: dict | None) -> str:
@@ -849,7 +854,9 @@ class ControlPanelManager:
         if isinstance(value, datetime):
             return ControlPanelCell(
                 kind="text",
-                value=value.strftime("%Y-%m-%d %H:%M:%S"),
+                value=normalize_datetime_for_app_timezone(value).strftime(
+                    "%Y-%m-%d %H:%M:%S"
+                ),
             )
         if isinstance(value, date):
             return ControlPanelCell(
