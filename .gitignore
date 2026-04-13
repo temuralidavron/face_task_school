@@ -5,6 +5,13 @@
 __pycache__/
 *.py[cod]
 
+# Local training datasets and heavyweight model artifacts stay outside git.
+10-sinflar (extract.me)/
+11 sinf (extract.me)/
+ml_models/buffalo_l.zip
+ml_models/w600k_r50.onnx
+ml_models/w600k_r50.onnx.invalid
+
 .local_pg.log
 .local_pg_socket/
 .local_pgdata/
