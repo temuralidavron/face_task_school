@@ -77,6 +77,19 @@ else
   echo "Ogohlantirish: 11-sinflar dataset topilmadi." >&2
 fi
 
+if [[ -f "ml_models/face_detection_yunet_2023mar.onnx" ]]; then
+  echo "YuNet detector modeli topildi."
+else
+  echo "face_detection_yunet_2023mar.onnx topilmadi. Attendance ishga tushmaydi." >&2
+  exit 1
+fi
+
+if [[ -f "ml_models/w600k_r50.onnx" ]]; then
+  echo "ArcFace modeli topildi."
+else
+  echo "Ogohlantirish: ml_models/w600k_r50.onnx topilmadi. ArcFace recognition ishlashi uchun bu faylni serverga alohida ko'chiring." >&2
+fi
+
 docker compose config >/dev/null
 
 echo

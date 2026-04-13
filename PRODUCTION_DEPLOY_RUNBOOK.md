@@ -23,6 +23,7 @@ Serverga kirishdan oldin quyilar tayyor bo'lsin:
 6. Serverga quyilarni yuborishga tayyor bo'ling:
    - loyiha kodi
    - `backup.sql`
+   - `ml_models/w600k_r50.onnx` ArcFace model fayli
    - rasm dataset papkalari: `10-sinflar (extract.me)` va `11 sinf (extract.me)` agar ArcFace ni qayta tayyorlash kerak bo'lsa
 
 ## 2. Serverda kerak bo'ladigan dasturlar
@@ -142,7 +143,8 @@ Bu bosqich quyilarni tekshiradi:
 3. production qiymatlar to'ldirilgani
 4. `backup.sql`
 5. dataset papkalari
-6. `docker compose` konfiguratsiyasi
+6. ArcFace model fayllari
+7. `docker compose` konfiguratsiyasi
 
 ## 6. Core servislarni ko'tarish
 
@@ -192,7 +194,17 @@ Keyin tekshiring:
 curl -I https://school.new-project.uz/health/
 ```
 
-## 7. `backup.sql` restore qilish
+## 7. Tavsiya: lokal tayyor DB'dan yangi backup chiqarish
+
+Agar lokal docker bazada attendance, mapping, ArcFace embeddinglar va boshqa tayyor ma'lumotlar bo'lsa, serverga eski dump emas, yangi dump yuborish yaxshiroq:
+
+```bash
+./scripts/prod_export_backup.sh backup.sql
+```
+
+Shundan keyin shu faylni serverga olib o'ting.
+
+## 8. `backup.sql` restore qilish
 
 Toza restore tavsiya qilinadi:
 
@@ -212,9 +224,17 @@ Manual variant:
 docker compose run --rm -v "$PWD/backup.sql:/tmp/backup.sql:ro" web manage import_backup_sql /tmp/backup.sql --truncate
 ```
 
-## 8. ArcFace tayyorlash
+## 9. ArcFace tayyorlash
 
-Avval audit:
+Agar restore qilingan `backup.sql` ichida `arcface_embedding` allaqachon tayyor bo'lsa, avval faqat audit qiling:
+
+```bash
+./scripts/prod_prepare_arcface.sh audit
+```
+
+Runtime recognition uchun `ml_models/w600k_r50.onnx` serverda bo'lishi shart.
+
+Embeddinglar yetishmasa audit:
 
 ```bash
 ./scripts/prod_prepare_arcface.sh audit
@@ -240,7 +260,7 @@ Hammasini to'liq qayta hisoblash kerak bo'lsa:
 ./scripts/prod_prepare_arcface.sh force-sync
 ```
 
-## 9. Workerlarni ishga tushirish
+## 10. Workerlarni ishga tushirish
 
 `.env` ichidagi `ATTENDANCE_CAMERA_IDS` bo'yicha workerlarni yoqing:
 
@@ -272,7 +292,7 @@ Butun stackni to'xtatish:
 ./scripts/prod_down.sh
 ```
 
-## 10. Live tekshiruv
+## 11. Live tekshiruv
 
 Holat:
 
@@ -304,7 +324,7 @@ Kutilyotgan natija:
 4. worker loglarda heartbeat ko'rinadi
 5. tanilgan odam attendance jadvaliga tushadi
 
-## 11. DNS va SSL muammolari bo'lsa
+## 12. DNS va SSL muammolari bo'lsa
 
 `https://` ochilmasa tekshiring:
 
@@ -315,7 +335,7 @@ Kutilyotgan natija:
 5. `docker compose logs -f nginx`
 6. `./scripts/prod_issue_cert.sh` muvaffaqiyatli o'tganmi
 
-## 12. Attendance yozilmasa tekshiruv
+## 13. Attendance yozilmasa tekshiruv
 
 Quyilarni tekshiring:
 

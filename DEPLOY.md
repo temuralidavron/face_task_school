@@ -10,6 +10,7 @@ Qisqa flow:
 2. `scripts/prod_preflight.sh` ni ishlating.
 3. `scripts/prod_up.sh` bilan `db + web + nginx` ni ko'taring.
 4. `scripts/prod_issue_cert.sh` bilan HTTPS sertifikatni oling.
-5. `scripts/prod_import_backup.sh` bilan `backup.sql` ni restore qiling.
-6. `scripts/prod_prepare_arcface.sh` bilan ArcFace embeddinglarni tayyorlang.
-7. `scripts/prod_start_workers.sh` bilan kamera workerlarni yoqing.
+5. Lokal tayyor DB bo'lsa `scripts/prod_export_backup.sh` bilan yangi `backup.sql` chiqaring.
+6. `scripts/prod_import_backup.sh` bilan `backup.sql` ni restore qiling.
+7. `scripts/prod_prepare_arcface.sh` bilan audit yoki kerak bo'lsa ArcFace embeddinglarni tayyorlang.
+8. `scripts/prod_start_workers.sh` bilan kamera workerlarni yoqing.
