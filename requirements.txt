@@ -1,5 +1,6 @@
 Django==6.0.3
 gunicorn==23.0.0
+numpy>=2,<2.3
 onnxruntime>=1.19,<2
 opencv-contrib-python-headless==4.13.0.92
 pgvector==0.4.2

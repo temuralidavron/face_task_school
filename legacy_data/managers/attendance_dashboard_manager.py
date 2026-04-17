@@ -39,12 +39,15 @@ class AttendanceDashboardEvent:
     id: int
     image_base64: str
     full_name: str
+    group_name: str
     pinfl: str
     room: str
     lesson_number: str
     lesson_start_time: str
     lesson_end_time: str
+    similarity_percent: float
     status: str
+    source: str
     timestamp: str
 
 
@@ -119,6 +122,10 @@ class AttendanceDashboardManager:
             limit=limit,
             camera_auditorium_map=camera_auditorium_map,
         )
+        live_status = AttendanceDashboardManager._build_live_status(
+            report_day_ts=report_day_ts,
+            daily_queryset=daily_queryset,
+        )
 
         return {
             **summary.as_dict(),
@@ -156,6 +163,10 @@ class AttendanceDashboardManager:
             ),
             "current_time_label": now_in_app_timezone().strftime("%H:%M:%S"),
             "daily_row_count": len(daily_rows),
+            "live_status_label": live_status["label"],
+            "live_status_detail": live_status["detail"],
+            "live_recent_count": live_status["recent_count"],
+            "latest_event_at": live_status["latest_event_at"],
             "lesson_sections": [
                 section.__dict__
                 for section in AttendanceDashboardManager._group_lesson_cards(
@@ -361,6 +372,11 @@ class AttendanceDashboardManager:
                     id=int(event.id),
                     image_base64=event.image_base64 or "",
                     full_name=event.student.full_name if event.student else "",
+                    group_name=(
+                        event.student.group.name
+                        if event.student and event.student.group
+                        else ""
+                    ),
                     pinfl=event.student.student_id_number if event.student else "",
                     room=AttendanceDashboardManager._resolve_auditorium_label(
                         event,
@@ -369,7 +385,9 @@ class AttendanceDashboardManager:
                     lesson_number=str(lesson_pair.get("lesson_number", "") or ""),
                     lesson_start_time=str(lesson_pair.get("start_time", "") or ""),
                     lesson_end_time=str(lesson_pair.get("end_time", "") or ""),
+                    similarity_percent=round((event.similarity or 0.0) * 100, 1),
                     status=event.status or "",
+                    source=event.source or "",
                     timestamp=AttendanceDashboardManager._format_timestamp(event.timestamp),
                 )
             )
@@ -550,6 +568,54 @@ class AttendanceDashboardManager:
     @staticmethod
     def _format_timestamp(timestamp: int | None) -> str:
         return format_local_timestamp(timestamp)
+
+    @staticmethod
+    def _build_live_status(report_day_ts: int, daily_queryset) -> dict[str, object]:
+        latest_event = daily_queryset.order_by("-timestamp", "-id").first()
+        latest_event_at = AttendanceDashboardManager._format_timestamp(
+            latest_event.timestamp if latest_event else None
+        )
+        if report_day_ts != AttendanceDashboardManager._current_day_timestamp():
+            return {
+                "label": "Arxiv",
+                "detail": "Tanlangan kun ko'rilmoqda, live holat faqat bugun uchun hisoblanadi.",
+                "recent_count": 0,
+                "latest_event_at": latest_event_at,
+            }
+
+        now_ts = int(now_in_app_timezone().timestamp())
+        recent_count_60s = daily_queryset.filter(timestamp__gte=now_ts - 60).count()
+        recent_count_10m = daily_queryset.filter(timestamp__gte=now_ts - 600).count()
+        if recent_count_60s > 0:
+            return {
+                "label": "Faol",
+                "detail": f"So'nggi 60 soniyada {recent_count_60s} ta event yozildi.",
+                "recent_count": recent_count_60s,
+                "latest_event_at": latest_event_at,
+            }
+        if recent_count_10m > 0:
+            return {
+                "label": "Jarayonda",
+                "detail": (
+                    "Hozircha oxirgi 60 soniyada yozuv yo'q, "
+                    f"lekin so'nggi 10 daqiqada {recent_count_10m} ta event bor."
+                ),
+                "recent_count": recent_count_10m,
+                "latest_event_at": latest_event_at,
+            }
+        if latest_event is not None:
+            return {
+                "label": "Tanaffus",
+                "detail": "Bugungi yozuvlar bor, lekin oxirgi 10 daqiqada yangi event kelmadi.",
+                "recent_count": 0,
+                "latest_event_at": latest_event_at,
+            }
+        return {
+            "label": "Yozuv yo'q",
+            "detail": "Bugun hali attendance event yozilmadi.",
+            "recent_count": 0,
+            "latest_event_at": "",
+        }
 
     @staticmethod
     def _current_day_timestamp() -> int:
